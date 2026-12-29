@@ -1,57 +1,51 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Child Care and Adult Care, Dundalk</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1f2a5c;--teal:#12706a;--lilac:#6c62bd;--coral:#f4859d;--sun:#ffc85a;--bg:#f3f6fc}
+:root{--ink:#16243f;--pine:#0f5c57;--plum:#564a8c;--gold:#e2b35a;--line:#16243f14}
 *{box-sizing:border-box;margin:0}
-body{font-family:Nunito,sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3,.brand{font-family:'Baloo 2',cursive;line-height:1.15}
-button,a.btn{font:700 1rem Nunito,sans-serif;cursor:pointer;border:0;text-decoration:none;color:inherit}
-header,footer{background:#fff;display:flex;align-items:center;gap:12px;padding:0 16px}
-header{height:60px;position:sticky;top:0;z-index:2}footer{height:52px;justify-content:center;font-size:.85rem}
-.brand{font-size:1.15rem;flex:1}.icon{background:none;font-size:1.6rem!important}
-.pill{background:var(--navy);color:#fff!important;border-radius:99px;padding:8px 16px}
-main{flex:1;width:100%;max-width:1000px;margin:auto;padding:16px;display:grid;gap:14px}
-h1{font-size:clamp(1.6rem,5vw,2.4rem)}
-.two,.quick,.cards{display:grid;gap:12px}
-.quick{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(2,1fr)}
-.service{text-align:left;color:#fff!important;padding:22px;min-height:150px;border-radius:28px 28px 80px 28px;background:var(--teal)}
-.service.adult{background:var(--lilac);border-radius:28px 28px 28px 80px}
-.service h2{font-size:1.8rem}.service span{font-size:2.4rem}
-.quick>*{background:#fff;border-radius:18px;padding:12px 4px;text-align:center;font-size:.85rem!important}
-.quick b{display:block;font-size:1.6rem}
-.cards button{text-align:left;border-radius:18px;padding:16px;background:var(--sun)}
-.cards button:nth-child(2){background:var(--coral)}.cards button:nth-child(3){background:#a9ded8}.cards button:nth-child(4){background:#d5d0f5}
-@media(min-width:700px){.two{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(4,1fr)}}
-dialog{border:0;border-radius:22px;padding:24px;width:min(92vw,400px);margin:auto;color:var(--navy)}
-dialog p{margin:10px 0 18px}dialog::backdrop,#menu::backdrop{background:#1f2a5c99}
-#menu{margin:0;height:100%;max-height:100%;width:min(82vw,300px);border-radius:0 24px 24px 0;overflow:auto}
-#menu h3{font-size:1.5rem;margin-top:16px;color:var(--teal)}
-#menu .link{display:block;background:none;padding:7px 0 7px 12px;font-weight:400;font-size:.95rem}
-button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-
-#menu{margin:68px auto auto 8px;width:min(350px,calc(100vw - 16px));height:auto;max-height:calc(100% - 80px);border-radius:24px;padding:12px;overflow:auto}
-#menu[open]{animation:pop .3s cubic-bezier(.2,1.25,.3,1)}@keyframes pop{from{opacity:0;transform:scale(.6) translateY(-20px)}}
-#menu h3{font-size:1.45rem;margin:10px 4px 6px;color:var(--teal)}#menu h3.a{color:var(--lilac)}#menu h3.s{font-size:1rem;color:var(--navy)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.grid a{background:#e3f4f2;border-radius:14px;padding:9px 11px;min-height:54px;text-decoration:none;color:var(--navy);font:700 .95rem 'Baloo 2',cursive}
-.a+.grid a{background:#ece9fb}.grid a small{display:block;font:400 .72rem Nunito,sans-serif}
-.grid a[aria-current]{background:var(--sun)}
-.page{background:#fff;border-radius:24px;padding:20px;display:grid;gap:14px}
-.page img{width:min(100%,320px);border-radius:50%;margin:auto}
-.page ul{list-style:none;padding:0;display:grid;gap:8px}.page li{background:var(--bg);border-radius:12px;padding:12px}
-.page input,.page textarea,.page select{font:inherit;padding:12px;border:1px solid #9aa3c4;border-radius:12px;width:100%}
-.page form{display:grid;gap:10px}.page .pill{justify-self:start;display:inline-block}
-[hidden]{display:none!important}
+body{font:400 .92rem/1.45 Figtree,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(60% 45% at 0 8%,#cdeae4,transparent),radial-gradient(55% 45% at 100% 30%,#e2dcf6,transparent),radial-gradient(70% 45% at 40% 100%,#fbe7c2,transparent),#f8f7f4;background-attachment:fixed}
+h1,h2,h3,.brand{font-family:Fraunces,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(1.4rem,4.5vw,2.1rem)}h2{font-size:1.05rem}
+button,a.btn{font:600 .9rem Figtree,sans-serif;cursor:pointer;border:0;text-decoration:none;color:inherit}
+header,footer{display:flex;align-items:center;gap:12px;padding:0 16px;background:#ffffffd9;backdrop-filter:blur(12px)}
+header{height:56px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}footer{height:44px;justify-content:center;font-size:.78rem}
+.brand{font-size:1rem;flex:1}.icon{background:none;font-size:1.3rem!important}
+.pill{background:var(--ink);color:#fff!important;border-radius:99px;padding:8px 16px}
+main{flex:1;width:100%;max-width:920px;margin:auto;padding:14px;display:grid;gap:12px;align-content:start}
+.hero{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(125deg,#16243f,#0f5c57)}
+.hero div{flex:1}.hero p{font-size:.85rem;opacity:.85;margin-top:6px}
+.hero img{width:clamp(88px,26vw,170px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--gold)}
+.two,.quick,.cards{display:grid;gap:10px}.two,.cards{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(4,1fr)}
+.service,.quick>*,.cards button{background:#fffffff0;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px #16243f0f}
+.service{display:grid;gap:2px;text-align:left;padding:12px 14px;border-top:4px solid var(--pine);font-weight:400!important;font-size:.8rem!important}
+.service.adult{border-top-color:var(--plum)}
+.quick>*{padding:8px 2px;text-align:center;font-size:.76rem!important}.quick b{display:block;font-size:1.15rem}
+.cards button{text-align:left;padding:10px 12px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+#menu{margin:60px auto auto 8px;width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 68px);border:0;border-radius:20px;padding:10px;color:var(--ink);background:#fdfcfa;box-shadow:0 24px 60px #0004}
+#menu::backdrop{background:#16243f8c}#menu[open]{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.grid a,.home{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:5px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.78rem;line-height:1.2;background:#eeece7}
+.home{background:var(--ink);color:#fff;font-size:.85rem}
+.grp{margin-top:8px;padding:7px;border-radius:14px;background:#e4f1ee}.grp h3{font-size:.92rem;color:var(--pine);margin:0 2px 5px}.grp .grid a{background:#fff}
+.grp.a{background:#ebe8f6}.grp.a h3{color:var(--plum)}.foot{margin-top:8px}
+.grid a[aria-current],.home[aria-current]{background:var(--gold);color:var(--ink)}
+.page{background:#fffffff2;border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
+.page img{width:min(100%,240px);border-radius:50%;margin:auto}
+.page ul{list-style:none;padding:0;display:grid;gap:6px}.page li{background:#f3f1ec;border-radius:10px;padding:9px 12px}
+.page form{display:grid;gap:8px}.page input,.page textarea,.page select{font:inherit;font-size:16px;padding:9px 11px;border:1px solid #9aa0b4;border-radius:10px;width:100%;background:#fff}
+.page .pill{justify-self:start}[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><a class="btn pill" href="#contact">Contact</a></header>
 <main><div id="home" style="display:contents">
-<h1>Caring hands for little ones and grown-ups</h1>
+<div class="hero"><div><h1>Care for children and adults</h1><p>Kind, patient care in Dundalk, Ontario.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
 <div class="two">
-<button class="service" onclick="location.hash='child'"><span>🧸</span><h2>Child Care</h2>Play, meals and a safe, happy day</button>
-<button class="service adult" onclick="location.hash='adult'"><span>🤝</span><h2>Adult Care</h2>Kind, patient support for adults</button>
+<button class="service" onclick="location.hash='child'"><h2>Child Care</h2>Play, meals and safe days</button>
+<button class="service adult" onclick="location.hash='adult'"><h2>Adult Care</h2>Company and daily help</button>
 </div>
 <nav class="quick" aria-label="Quick actions">
 <a class="btn" href="tel:+16475306003"><b>📞</b>Call</a>
@@ -80,14 +74,15 @@ company:['Companionship','Time together',ul(['Conversation and games','Reading a
 visits:['Home visits','We can come to you',ul(['Tell us your area, days and times','We agree on the help needed before the first visit'])+go('book','Request a visit')],
 enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
 book:['Book a visit','Meet us first',form('Visit request',care+'<input name="Preferred day" type="date" aria-label="Preferred day">')],
-fees:['Fees','Ask for a price',`<p>The price depends on the service, days and hours. Tell us what you need.</p>`+go('contact','Ask for a price')],
+fees:['Fees and hours','',`<p>Flexible scheduling to fit your needs.</p><p>The price depends on the service, days and hours. Tell us what you need.</p>`+go('contact','Ask for a price')],
 hours:['Hours','Flexible times',`<p>Flexible scheduling to fit your needs. Tell us the days and times you want.</p>`+go('book','Choose a day')],
 story:['Our story','Care like family',`<p>We treat every person in our care like family. Whether it is a busy workday or time for yourself, we are here to help.</p>`],
 contact:['Contact','Call or write',ul(['<a href="tel:+16475306003">647-530-6003</a>','<a href="mailto:joyona65@yahoo.com">joyona65@yahoo.com</a>','Dundalk, Ontario'])+form('Question',care)]};
-const G=[['Adult Care','a',['adult','daily','company','visits']],['Child Care','c',['child','activities','meals','safety']],['Join us','s',['enrol','book','fees','hours']],['About','s',['story','contact']]];
-function show(){const k=location.hash.slice(1),p=P[k];if(menu.open)menu.close();home.style.display=p?'none':'contents';page.hidden=!p;
-if(p)page.innerHTML=`<h1>${p[0]}</h1>${p[2]}<a href="#">Back to home</a>`;scrollTo(0,0);
-menu.innerHTML='<button class="icon" aria-label="Close menu" onclick="menu.close()">✕</button> <a href="#" onclick="menu.close()">Home</a>'+G.map(([n,c,l])=>`<h3 class="${c}">${n}</h3><div class="grid">`+l.map(i=>`<a href="#${i}" ${i===k?'aria-current="page"':''}>${P[i][0]}<small>${P[i][1]}</small></a>`).join('')+'</div>').join('')}
+const G=[['Child Care','c',[['child','Overview'],['activities','Activities'],['meals','Meals'],['safety','Safety'],['enrol-child','Enrol'],['book-child','Book a visit']]],['Adult Care','a',[['adult','Overview'],['daily','Daily help'],['company','Company'],['visits','Home visits'],['enrol-adult','Enrol'],['book-adult','Book a visit']]]];
+function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';page.hidden=!p;
+if(p){page.innerHTML=`<h1>${p[0]}</h1>${p[2]}<a href="#">Back to home</a>`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
+const a=(i,t)=>`<a href="#${i}" ${i===k?'aria-current="page"':''}>${t}</a>`;
+menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Home</a>`+G.map(([n,c,l])=>`<div class="grp ${c}"><h3>${n}</h3><div class="grid">${l.map(x=>a(...x)).join('')}</div></div>`).join('')+`<div class="grid foot">${a('fees','Fees and hours')}${a('story','Our story')}${a('contact','Contact')}</div>`}
 addEventListener('hashchange',show);show();
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menu.close()});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
