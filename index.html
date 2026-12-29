@@ -30,30 +30,65 @@ dialog p{margin:10px 0 18px}dialog::backdrop,#menu::backdrop{background:#1f2a5c9
 #menu h3{font-size:1.5rem;margin-top:16px;color:var(--teal)}
 #menu .link{display:block;background:none;padding:7px 0 7px 12px;font-weight:400;font-size:.95rem}
 button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+
+#menu{margin:68px auto auto 8px;width:min(350px,calc(100vw - 16px));height:auto;max-height:calc(100% - 80px);border-radius:24px;padding:12px;overflow:auto}
+#menu[open]{animation:pop .3s cubic-bezier(.2,1.25,.3,1)}@keyframes pop{from{opacity:0;transform:scale(.6) translateY(-20px)}}
+#menu h3{font-size:1.45rem;margin:10px 4px 6px;color:var(--teal)}#menu h3.a{color:var(--lilac)}#menu h3.s{font-size:1rem;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid a{background:#e3f4f2;border-radius:14px;padding:9px 11px;min-height:54px;text-decoration:none;color:var(--navy);font:700 .95rem 'Baloo 2',cursive}
+.a+.grid a{background:#ece9fb}.grid a small{display:block;font:400 .72rem Nunito,sans-serif}
+.grid a[aria-current]{background:var(--sun)}
+.page{background:#fff;border-radius:24px;padding:20px;display:grid;gap:14px}
+.page img{width:min(100%,320px);border-radius:50%;margin:auto}
+.page ul{list-style:none;padding:0;display:grid;gap:8px}.page li{background:var(--bg);border-radius:12px;padding:12px}
+.page input,.page textarea,.page select{font:inherit;padding:12px;border:1px solid #9aa3c4;border-radius:12px;width:100%}
+.page form{display:grid;gap:10px}.page .pill{justify-self:start;display:inline-block}
+[hidden]{display:none!important}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
-<div class="brand">Your Business Name</div><button class="pill" data-t="Sign in">Sign in</button></header>
-<main>
+<div class="brand">Your Business Name</div><a class="btn pill" href="#contact">Contact</a></header>
+<main><div id="home" style="display:contents">
 <h1>Caring hands for little ones and grown-ups</h1>
 <div class="two">
-<button class="service" data-t="Child Care"><span>🧸</span><h2>Child Care</h2>Play, meals and a safe, happy day</button>
-<button class="service adult" data-t="Adult Care"><span>🤝</span><h2>Adult Care</h2>Kind, patient support for adults</button>
+<button class="service" onclick="location.hash='child'"><span>🧸</span><h2>Child Care</h2>Play, meals and a safe, happy day</button>
+<button class="service adult" onclick="location.hash='adult'"><span>🤝</span><h2>Adult Care</h2>Kind, patient support for adults</button>
 </div>
 <nav class="quick" aria-label="Quick actions">
 <a class="btn" href="tel:+16475306003"><b>📞</b>Call</a>
 <a class="btn" href="sms:+16475306003"><b>💬</b>Text</a>
 <a class="btn" href="mailto:joyona65@yahoo.com?subject=Visit%20request"><b>📅</b>Book visit</a>
-<button data-t="Enrol"><b>📝</b>Enrol</button></nav>
+<button onclick="location.hash='enrol'"><b>📝</b>Enrol</button></nav>
 <div class="cards">
-<button data-t="Activities">🎨 Activities</button><button data-t="Meals">🍎 Meals</button>
-<button data-t="Safety">🛡️ Safety</button><button data-t="Hours">🕒 Hours</button></div>
-</main>
+<button onclick="location.hash='activities'">🎨 Activities</button><button onclick="location.hash='meals'">🍎 Meals</button>
+<button onclick="location.hash='safety'">🛡️ Safety</button><button onclick="location.hash='hours'">🕒 Hours</button></div>
+</div><section id="page" class="page" hidden></section></main>
 <footer>Dundalk, Ontario</footer>
-<dialog id="menu"><button class="icon" aria-label="Close menu" onclick="menu.close()">✕</button><div id="list"></div></dialog>
-<dialog id="pop"><h2 id="t"></h2><p id="d"></p><button class="pill" onclick="pop.close()">Close</button></dialog>
+<dialog id="menu" aria-label="Menu"></dialog>
 <script>
-const info={Activities:"Fun activities that inspire creativity.",Meals:"Nutritious meals and tasty snacks.",Safety:"A safe and comfortable environment.",Hours:"Flexible scheduling to fit your needs.","Child Care":"Kind, patient care with clear communication with parents.","Sign in":"Google and email sign-up are not working yet. They come in a later step."};
-const groups={"Our Care":["Child Care","Adult Care"],"Daily Life":["Activities","Meals","Gallery"],"Join Us":["Enrol","Book a visit","Fees"],"About":["Our story","Safety","Contact"]};
-list.innerHTML=Object.entries(groups).map(([g,l])=>`<h3>${g}</h3>`+l.map(x=>`<button class="link" data-t="${x}">${x}</button>`).join('')).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;menu.close();t.textContent=b.dataset.t;d.textContent=info[b.dataset.t]||"This page comes in a later step.";pop.showModal()});
+const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const go=(h,t)=>`<a class="btn pill" href="#${h}">${t}</a>`;
+const form=(k,extra)=>`<form data-s="${k}"><input name="Name" placeholder="Your name" aria-label="Your name" required><input name="Phone" type="tel" placeholder="Your phone" aria-label="Your phone" required>${extra}<textarea name="Message" rows="3" placeholder="Anything we should know?" aria-label="Message"></textarea><button class="pill">Open email to send</button></form>`;
+const care='<select name="Service" aria-label="Service"><option>Child care</option><option>Adult care</option></select>';
+const P={
+child:['Child Care','Kind and patient care',`<img src="care.jpg" alt="A carer playing with three children">`+ul(['Fun activities that inspire creativity','Nutritious meals and tasty snacks','A safe and comfortable environment','Clear communication with parents'])+go('enrol','Enrol a child')],
+activities:['Activities','Play and create',ul(['Drawing and colouring','Building blocks and pretend play','Story time and songs'])],
+meals:['Meals','Food and snacks',ul(['Nutritious meals and tasty snacks','Tell us about allergies when you enrol'])],
+safety:['Safety','Peace of mind',ul(['A safe and comfortable environment','Share emergency contacts and health needs with us','Visit and ask questions before you start'])+go('book','Book a visit')],
+adult:['Adult Care','Support with respect',ul(['Friendly company and conversation','Help with daily routines','Light meals','Care at your home or at ours, as agreed'])+go('book','Ask about adult care')],
+daily:['Daily support','Help through the day',ul(['Meal times and snacks','Reminders and routines','Gentle activities'])],
+company:['Companionship','Time together',ul(['Conversation and games','Reading and music','Short walks when suitable'])],
+visits:['Home visits','We can come to you',ul(['Tell us your area, days and times','We agree on the help needed before the first visit'])+go('book','Request a visit')],
+enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
+book:['Book a visit','Meet us first',form('Visit request',care+'<input name="Preferred day" type="date" aria-label="Preferred day">')],
+fees:['Fees','Ask for a price',`<p>The price depends on the service, days and hours. Tell us what you need.</p>`+go('contact','Ask for a price')],
+hours:['Hours','Flexible times',`<p>Flexible scheduling to fit your needs. Tell us the days and times you want.</p>`+go('book','Choose a day')],
+story:['Our story','Care like family',`<p>We treat every person in our care like family. Whether it is a busy workday or time for yourself, we are here to help.</p>`],
+contact:['Contact','Call or write',ul(['<a href="tel:+16475306003">647-530-6003</a>','<a href="mailto:joyona65@yahoo.com">joyona65@yahoo.com</a>','Dundalk, Ontario'])+form('Question',care)]};
+const G=[['Adult Care','a',['adult','daily','company','visits']],['Child Care','c',['child','activities','meals','safety']],['Join us','s',['enrol','book','fees','hours']],['About','s',['story','contact']]];
+function show(){const k=location.hash.slice(1),p=P[k];if(menu.open)menu.close();home.style.display=p?'none':'contents';page.hidden=!p;
+if(p)page.innerHTML=`<h1>${p[0]}</h1>${p[2]}<a href="#">Back to home</a>`;scrollTo(0,0);
+menu.innerHTML='<button class="icon" aria-label="Close menu" onclick="menu.close()">✕</button> <a href="#" onclick="menu.close()">Home</a>'+G.map(([n,c,l])=>`<h3 class="${c}">${n}</h3><div class="grid">`+l.map(i=>`<a href="#${i}" ${i===k?'aria-current="page"':''}>${P[i][0]}<small>${P[i][1]}</small></a>`).join('')+'</div>').join('')}
+addEventListener('hashchange',show);show();
+menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menu.close()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
 </script></body></html>
