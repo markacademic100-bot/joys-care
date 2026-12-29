@@ -41,23 +41,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .main{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.main a{display:grid;place-items:center;min-height:64px;border-radius:12px;text-decoration:none;color:var(--ink);font:600 1rem Fraunces,serif;background:#e4f1ee}.main a.a{background:#ebe8f6}.main a[aria-current]{background:var(--gold)}
 .home.alt{background:#eeece7;color:var(--ink)}.home.alt[aria-current]{background:var(--gold)}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:6px}.steps a{background:var(--ink);color:#fff;border-radius:10px;padding:11px;text-align:center;text-decoration:none;font-weight:600}
+.cap{font-size:.88rem}.grp h3 a{color:inherit;text-decoration:none}.grp.o{background:#f4eee0}.grp.o h3{color:var(--ink)}
+.key{background:#fff;border:1px solid var(--line);border-top:4px solid var(--pine);border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px #16243f0f}
+.key.a{border-top-color:var(--plum)}.key.o{border-top-color:var(--gold)}.key a{color:inherit;text-decoration:none}
+.key ul{list-style:disc;padding-left:16px;margin-top:4px}.key li a{display:block;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+.key.o ul{display:flex;flex-wrap:wrap;column-gap:26px}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><a class="btn pill" href="#contact">Contact</a></header>
 <main><div id="home" style="display:contents">
-<div class="hero"><div><h1>Care for children and adults</h1><p>Kind, patient care in Dundalk, Ontario.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
-<div class="two">
-<button class="service" onclick="location.hash='child'"><h2>Child Care</h2>Play, meals and safe days</button>
-<button class="service adult" onclick="location.hash='adult'"><h2>Adult Care</h2>Company and daily help</button>
-</div>
-<nav class="quick" aria-label="Quick actions">
+<div class="hero"><div><h1>Care for children and adults</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
+<p class="cap">Kind, patient care for children and adults. Choose what you need below, or book a visit to meet us.</p><div class="two"><article class="key c"><h2><a href="#child">Child Care</a></h2><ul><li><a href="#activities-child">Activities</a></li><li><a href="#meals-child">Meals</a></li><li><a href="#safety-child">Safety</a></li></ul></article><article class="key a"><h2><a href="#adult">Adult Care</a></h2><ul><li><a href="#daily-adult">Daily help</a></li><li><a href="#company-adult">Company</a></li><li><a href="#visits-adult">Home visits</a></li></ul></article></div><nav class="quick" aria-label="Quick actions">
 <a class="btn" href="tel:+16475306003"><b>📞</b>Call</a>
 <a class="btn" href="sms:+16475306003"><b>💬</b>Text</a>
 <a class="btn" href="mailto:joyona65@yahoo.com?subject=Visit%20request"><b>📅</b>Book visit</a>
 <button onclick="location.hash='enrol'"><b>📝</b>Enrol</button></nav>
-<div class="cards">
-<button onclick="location.hash='activities'">🎨 Activities</button><button onclick="location.hash='meals'">🍎 Meals</button>
-<button onclick="location.hash='safety'">🛡️ Safety</button><button onclick="location.hash='hours'">🕒 Hours</button></div>
+<article class="key o"><h2><a href="#story">About and contact</a></h2><ul><li><a href="#story">Our story</a></li><li><a href="#fees">Fees and hours</a></li><li><a href="#contact">Contact us</a></li></ul></article>
 </div><section id="page" class="page" hidden></section></main>
 <footer>Dundalk, Ontario</footer>
 <dialog id="menu" aria-label="Menu"></dialog>
@@ -85,12 +84,12 @@ const inner=(w,l)=>'<div class="grid">'+l.map(([h,t])=>`<a href="#${h}">${t}</a>
 const hub=(w,h)=>h.replace(/<a class="btn pill"[^>]*>.*?<\/a>/,'');
 P.child[2]=hub('child',P.child[2])+inner('child',[['activities-child','Activities'],['meals-child','Meals'],['safety-child','Safety'],['fees-child','Fees and hours']]);
 P.adult[2]=hub('adult',P.adult[2])+inner('adult',[['daily-adult','Daily help'],['company-adult','Company'],['visits-adult','Home visits'],['fees-adult','Fees and hours']]);
-P.contact=['About and contact','',P.story[2]+P.contact[2]];
 function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';page.hidden=!p;
-if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to home</a>';
+if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
 page.innerHTML=`<h1>${p[0]}</h1>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
 const now=who||base, a=(i,t,c='')=>`<a class="${c}" href="#${i}" ${i===now?'aria-current="page"':''}>${t}</a>`;
-menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Home</a><div class="main">${a('child','Child Care','c')}${a('adult','Adult Care','a')}</div>${a('contact','About and contact','home alt')}`}
+const grp=(c,n,h,l)=>`<div class="grp ${c}"><h3>${h?`<a href="#${h}">${n}</a>`:n}</h3><div class="grid">${l.map(x=>`<a href="#${x[0]}" ${x[0]===k?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div></div>`;
+menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Dashboard</a>`+grp('c','Child Care','child',[['activities-child','Activities'],['meals-child','Meals'],['safety-child','Safety']])+grp('a','Adult Care','adult',[['daily-adult','Daily help'],['company-adult','Company'],['visits-adult','Home visits']])+grp('o','About and contact','',[['story','Our story'],['fees','Fees and hours'],['contact','Contact us']])}
 addEventListener('hashchange',show);show();
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menu.close()});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
