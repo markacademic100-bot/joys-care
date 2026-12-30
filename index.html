@@ -89,6 +89,8 @@ body[data-sec=child] .page,body[data-sec=adult] .page{background:#ffffffd1;backd
 body[data-sec=child] .ban,body[data-sec=adult] .ban{min-height:170px;display:flex;flex-direction:column;justify-content:flex-start;background:url(wall-child.svg) right bottom/cover;text-shadow:0 2px 10px #0009;box-shadow:0 14px 30px #16243f33}
 body[data-sec=adult] .ban{background-image:url(wall-adult.svg)}
 .dash .key.c{background:url(pat-child.svg) 0 0/170px,#f1faf7}.dash .key.a{background:url(pat-adult.svg) 0 0/170px,#f6f3fd}
+.dash .key h2{margin:-8px -10px 0;padding:10px;min-height:58px;color:#fff;text-shadow:0 2px 8px #000a;border-radius:10px 10px 0 0;background:url(wall-child.svg) right bottom/auto 100% no-repeat,#0f5c57}.dash .key.a h2{background:url(wall-adult.svg) right bottom/cover}
+@media(max-height:600px){.dash .key h2{min-height:0;padding:6px 10px}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
