@@ -77,6 +77,10 @@ a:active,button:active{transform:scale(.96)}}
 #pop{width:min(440px,100%);max-width:100%;margin:auto;border:0;border-radius:22px;padding:22px;color:var(--ink);box-shadow:0 30px 70px #0005}#pop p{margin:10px 0 18px}#pop div{display:flex;gap:8px}.soft{background:#eeece7;border-radius:99px;padding:8px 18px}#pop::backdrop{background:#16243f99;backdrop-filter:blur(3px)}
 @media(max-width:600px){#pop{margin:auto auto 0;border-radius:22px 22px 0 0}}
 @media(prefers-reduced-motion:no-preference){#pop[open]{animation:up .32s cubic-bezier(.2,.8,.2,1)}#pop[open]::backdrop{animation:fade .32s}#pop.out{animation:up .22s ease-in reverse forwards}#pop.out::backdrop{animation:fade .22s reverse forwards}@keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes fade{from{opacity:0}}}
+.page .feat{display:flex;flex-wrap:wrap}.page .feat>.f{flex:1 1 190px;border:0;font:400 .92rem/1.45 Figtree,sans-serif;text-align:left;justify-content:flex-start;cursor:pointer}
+.page .feat>.f.ask>span{font-size:inherit;color:inherit}.page .feat>.ask::after{content:"＋";margin-left:auto;color:var(--pine);font-size:1.1rem}
+@media(min-width:700px){.page .feat>.f{flex-direction:column;align-items:flex-start;position:relative}.page .feat>.ask::after{position:absolute;top:10px;right:12px}}
+@media(min-width:700px){.page .feat>.ask{padding-right:34px}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -99,7 +103,36 @@ const go=(h,t)=>`<a class="btn pill" href="#${h}">${t}</a>`;
 const form=(k,extra)=>`<form data-s="${k}"><input name="Name" placeholder="Your name" aria-label="Your name" required><input name="Phone" type="tel" placeholder="Your phone" aria-label="Your phone" required>${extra}<textarea name="Message" rows="3" placeholder="Anything we should know?" aria-label="Message"></textarea><button class="pill">Open email to send</button></form>`;
 const care='<select name="Service" aria-label="Service"><option>Child care</option><option>Adult care</option></select>';
 const cta=w=>`<div class="cta"><h2>Come and meet us</h2><p>See how we care and ask anything you like.</p><div><a href="#book-${w}">Book a visit</a><a href="tel:+16475306003">Call us</a></div></div>`;
-const F=l=>'<div class="feat">'+l.map(([i,t,d,h])=>`<${h?`a href="#${h}"`:'div'} class="f"><i>${i}</i><span><b>${t}</b>${d}</span></${h?'a':'div'}>`).join('')+'</div>';
+const M={
+'Art time':'Children can draw, colour and make simple crafts. The aim is not a perfect picture but the joy of choosing colours and sharing an idea. Please dress your child in clothes that can get a little messy.',
+'Building':'With blocks, children stack, sort and try again when a tower falls. It is a playful way to practise patience, balance and taking turns.',
+'Stories':'We read together and talk about the pictures and characters. Your child is welcome to bring a favourite book from home.',
+'Songs':'Simple songs and action rhymes get little bodies moving. Children join in as much as they feel comfortable.',
+'Meals':'Tell us what your child usually eats at home, what they enjoy and what they must avoid, and we will talk through meal times with you.',
+'Snacks':'Snacks give children a pause between activities. Let us know about any foods your family prefers to leave out.',
+'Allergies':'Before the first day, write down each allergy, the signs to watch for and what to do. Please tell us straight away if anything changes.',
+'Emergency contacts':'Give us at least two people we can reach, with their phone numbers and how they know your child.',
+'Health needs':'Tell us about conditions, medicines and anything that affects daily care, so we can discuss honestly what we can support.',
+'Updates':'Ask us how the day went: what your child enjoyed, how they ate and anything you should know.',
+'Light meals':'We can talk about favourite foods, drinks and diet needs, and agree what to prepare during our time together.',
+'Reminders':'A gentle prompt for mealtimes, drinks or appointments can help the day run smoothly. Tell us which reminders matter most.',
+'Small tasks':'Light tidying keeps the shared space comfortable. We agree on the tasks before we start.',
+'Conversation':'We listen without rushing. Family news, memories and everyday topics are all welcome.',
+'Games':'Cards, puzzles and favourite pastimes bring enjoyment and keep the mind engaged.',
+'Short walks':'When the weather and the person’s health allow, a short walk can make a pleasant change. We agree this with the family first.',
+'Tell us':'Share your area, the days you have in mind and the kind of help needed. A call, text or email is enough to begin.',
+'Meet':'We meet to get to know the person, their home and their routine, and to answer your questions.',
+'Begin':'Once everyone is comfortable, visits start on the agreed days. Tell us early if plans change.',
+'Workdays':'Share your working hours, including travel time, and we will talk about what is possible.',
+'Evenings out':'Planning a date night or an appointment? Ask early so we can tell you if the time is free.',
+'Time for you':'Rest matters. A few hours to run errands or simply breathe can help you return refreshed.',
+'Reliable':'We aim to arrive prepared, keep to agreed times and tell you early if anything changes.',
+'Kind':'Patience and respect guide how we speak and help, with children and adults alike.',
+'Safety first':'Comfort and wellbeing come first in our choices. Please share anything that helps us look after your loved one.',
+'Open talk':'Questions and concerns are welcome. Honest talk helps small matters stay small.',
+'Grow':'We want to keep learning from families and improving how we care.',
+'Community':'We hope to be a friendly, dependable part of life in Dundalk.'};
+const F=l=>'<div class="feat">'+l.map(([i,t,d,h])=>{const tag=h?'a':'button',at=h?`href="#${h}" class="f"`:`class="f ask" data-a="${M[t]}"`;return `<${tag} ${at}><i>${i}</i><span><b>${t}</b>${d}</span></${tag}>`}).join('')+'</div>';
 const mk=(t,sub,intro,list,w='child')=>[t,sub,`<p>${intro}</p>`+F(list)+cta(w)];
 const P={
 child:mk('Child Care','Safe days full of play','Your child gets patient attention, good food and plenty to do, while you work or take time for yourself.',[['🎨','Activities','Creative play that keeps little minds busy.','activities-child'],['🍎','Meals','Nutritious meals and tasty snacks.','meals-child'],['🛡️','Safety','A safe, comfortable place to be.','safety-child'],['🕒','Fees and hours','Scheduling that fits your family.','fees-child']]),
@@ -142,8 +175,8 @@ fees:['Care that works around your life','Every family’s week is different. Te
 story:['The heart behind our care','Our idea is simple: look after people the way we would want our own family looked after. That means turning up, listening well and being honest with you.'],
 mission:['Care you can feel good about','Families should not have to choose between their responsibilities and their loved ones’ comfort. We are here to support both.'],
 vision:['A familiar, trusted name nearby','We hope to be the place neighbours mention when a friend asks where to find kind, dependable care.']};
-const why='<h2>Why families can choose us</h2><ul class="why">'+['Reliable and responsible','Flexible scheduling','Clear communication','Your loved one’s happiness comes first'].map(x=>`<li>✔ ${x}</li>`).join('')+'</ul>';
-for(const k in W){const h=`<h2>${W[k][0]}</h2><p>${W[k][1]}</p>`+why+(X[k]?'<h2>Questions families ask</h2><div class="feat">'+X[k].map(([q,a])=>`<button class="f ask" data-a="${a}"><b>${q}</b><span aria-hidden="true">＋</span></button>`).join('')+'</div>':''),i=P[k][2].indexOf('<div class="cta">');P[k][2]=i<0?P[k][2]+h:P[k][2].slice(0,i)+h+P[k][2].slice(i)}
+const why='<h2>Why families choose us</h2><div class="feat">'+[['✅','Reliable and responsible','Care you can plan around. We aim to keep to agreed times and let you know early about any change.'],['📅','Flexible scheduling','Tell us the days and hours your family needs, and we will talk through what is possible.'],['💬','Clear communication','Ask anything. We share how things went and listen to what matters to you.'],['💛','Happiness comes first','We pay attention to what makes your loved one comfortable, and shape our time around it.']].map(([i,t,a])=>`<button class="f ask" data-a="${a}"><i>${i}</i><span><b>${t}</b></span></button>`).join('')+'</div>';
+for(const k in W){const h=`<h2>${W[k][0]}</h2><p>${W[k][1]}</p>`+why+(X[k]?'<h2>Questions families ask</h2><div class="feat">'+X[k].map(([q,a])=>`<button class="f ask" data-a="${a}"><b>${q}</b></button>`).join('')+'</div>':''),i=P[k][2].indexOf('<div class="cta">');P[k][2]=i<0?P[k][2]+h:P[k][2].slice(0,i)+h+P[k][2].slice(i)}
 function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';document.body.classList.toggle('dash',!p);page.hidden=!p;
 if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
 page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
