@@ -81,6 +81,7 @@ a:active,button:active{transform:scale(.96)}}
 .page .feat>.f.ask>span{font-size:inherit;color:inherit}.page .feat>.ask::after{content:"＋";margin-left:auto;color:var(--pine);font-size:1.1rem}
 @media(min-width:700px){.page .feat>.f{flex-direction:column;align-items:flex-start;position:relative}.page .feat>.ask::after{position:absolute;top:10px;right:12px}}
 @media(min-width:700px){.page .feat>.ask{padding-right:34px}}
+#pi{display:block;width:100%;max-height:34vh;object-fit:cover;border-radius:14px;margin-bottom:12px}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -95,7 +96,7 @@ a:active,button:active{transform:scale(.96)}}
 </div><section id="page" class="page" hidden></section></main>
 <footer><nav><a href="#privacy">Privacy</a><a href="#story">About</a><a href="#mission">Mission</a><a href="#vision">Vision</a></nav><b>© <span id="yr">2026</span> Your Business Name</b></footer>
 <dialog id="menu" aria-label="Menu"></dialog>
-<dialog id="pop" aria-labelledby="pq"><h2 id="pq"></h2><p id="pa"></p><div><a class="btn pill" href="#contact">Ask us more</a><button class="soft">Close</button></div></dialog>
+<dialog id="pop" aria-labelledby="pq"><img id="pi" alt="" hidden><h2 id="pq"></h2><p id="pa"></p><div><a class="btn pill" href="#contact">Ask us more</a><button class="soft">Close</button></div></dialog>
 <script>
 yr.textContent=new Date().getFullYear();
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
@@ -186,7 +187,7 @@ menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Dashboard
 addEventListener('hashchange',()=>{note.hidden=true;show()});show();
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menu.close()});
 const shut=()=>{if(!pop.open||pop.classList.contains('out'))return;pop.classList.add('out');setTimeout(()=>{pop.close();pop.classList.remove('out')},220)};
-document.addEventListener('click',e=>{const q=e.target.closest('.ask');if(q){pq.textContent=q.querySelector('b').textContent;pa.textContent=q.dataset.a;pop.showModal()}});
+document.addEventListener('click',e=>{const q=e.target.closest('.ask');if(q){pq.textContent=q.querySelector('b').textContent;pa.textContent=q.dataset.a;const im={'Art time':['art','Crayons and a rainbow drawing'],'Building':['building','Stacked toy blocks'],'Stories':['stories','An open picture book'],'Songs':['songs','Colourful music notes']}[pq.textContent];pi.hidden=!im;if(im){pi.src=im[0]+'.svg';pi.alt=im[1]}pop.showModal()}});
 pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('a,button'))shut()});
 pop.addEventListener('cancel',e=>{e.preventDefault();shut()});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
