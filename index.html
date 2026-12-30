@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Child Care and Adult Care, Dundalk</title>
+<title>Child Care and Adult & Senior Care, Dundalk</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#16243f;--pine:#0f5c57;--plum:#564a8c;--gold:#e2b35a;--line:#16243f14}
@@ -85,8 +85,8 @@ a:active,button:active{transform:scale(.96)}}
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
 <main><div id="home" style="display:contents">
-<div class="hero"><div><h1>Care for children and adults</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
-<div class="two"><article class="key c"><h2>Child Care</h2><p>Play, good food and a safe place while you are away.</p><div class="chips"><a href="#activities-child">🎨 Activities</a><a href="#meals-child">🍎 Meals</a><a href="#safety-child">🛡️ Safety</a></div><a class="see" href="#child">Explore Child Care →</a></article><article class="key a"><h2>Adult Care</h2><p>Patient support and company, at our place or yours.</p><div class="chips"><a href="#daily-adult">🏡 Daily help</a><a href="#company-adult">☕ Company</a><a href="#visits-adult">🚗 Home visits</a></div><a class="see" href="#adult">Explore Adult Care →</a></article></div><nav class="quick" aria-label="Quick actions">
+<div class="hero"><div><h1>Care for children, adults and seniors</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
+<div class="two"><article class="key c"><h2>Child Care</h2><p>Play, good food and a safe place while you are away.</p><div class="chips"><a href="#activities-child">🎨 Activities</a><a href="#meals-child">🍎 Meals</a><a href="#safety-child">🛡️ Safety</a></div><a class="see" href="#child">Explore Child Care →</a></article><article class="key a"><h2>Adult & Senior Care</h2><p>Patient support and company, at our place or yours.</p><div class="chips"><a href="#daily-adult">🏡 Daily help</a><a href="#company-adult">☕ Company</a><a href="#visits-adult">🚗 Home visits</a></div><a class="see" href="#adult">Explore Adult & Senior Care →</a></article></div><nav class="quick" aria-label="Quick actions">
 <a class="btn" href="tel:+16475306003"><b>📞</b>Call</a>
 <a class="btn" href="sms:+16475306003"><b>💬</b>Text</a>
 <a class="btn" href="mailto:joyona65@yahoo.com?subject=Visit%20request"><b>📅</b>Book visit</a>
@@ -101,7 +101,7 @@ yr.textContent=new Date().getFullYear();
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const go=(h,t)=>`<a class="btn pill" href="#${h}">${t}</a>`;
 const form=(k,extra)=>`<form data-s="${k}"><input name="Name" placeholder="Your name" aria-label="Your name" required><input name="Phone" type="tel" placeholder="Your phone" aria-label="Your phone" required>${extra}<textarea name="Message" rows="3" placeholder="Anything we should know?" aria-label="Message"></textarea><button class="pill">Open email to send</button></form>`;
-const care='<select name="Service" aria-label="Service"><option>Child care</option><option>Adult care</option></select>';
+const care='<select name="Service" aria-label="Service"><option>Child care</option><option>Adult & senior care</option></select>';
 const cta=w=>`<div class="cta"><h2>Come and meet us</h2><p>See how we care and ask anything you like.</p><div><a href="#book-${w}">Book a visit</a><a href="tel:+16475306003">Call us</a></div></div>`;
 const M={
 'Art time':'Children can draw, colour and make simple crafts. The aim is not a perfect picture but the joy of choosing colours and sharing an idea. Please dress your child in clothes that can get a little messy.',
@@ -139,7 +139,7 @@ child:mk('Child Care','Safe days full of play','Your child gets patient attentio
 activities:mk('Activities','Play, create, grow','Each day mixes quiet moments with active play, so children can explore at their own pace.',[['🖍️','Art time','Drawing and colouring to express ideas.'],['🧱','Building','Blocks that practise balance and sharing.'],['📚','Stories','Reading together to grow words and imagination.'],['🎵','Songs','Music and movement to lift the mood.']]),
 meals:mk('Meals','Good food, happy children','Food is prepared with care. Tell us what your child likes and what they must avoid.',[['🥣','Meals','Nutritious food that children enjoy.'],['🍌','Snacks','Tasty bites between activities.'],['📝','Allergies','Share allergies and diet needs before the first day.']]),
 safety:mk('Safety','Your peace of mind','We want you to feel at ease from the moment you leave your child with us.',[['📞','Emergency contacts','Give us the people we should call.'],['💊','Health needs','Tell us about conditions and medicines.'],['💬','Updates','Clear communication with parents.']]),
-adult:mk('Adult Care','Support with dignity','Friendly, patient help for adults who would like company or a hand with daily life, and reassurance for their families.',[['🏡','Daily help','Support with everyday routines.','daily-adult'],['☕','Company','Conversation and shared time.','company-adult'],['🚗','Home visits','Care that comes to your door.','visits-adult'],['🕒','Fees and hours','Days and times agreed with you.','fees-adult']],'adult'),
+adult:mk('Adult & Senior Care','Support with dignity','Friendly, patient help for adults who would like company or a hand with daily life, and reassurance for their families.',[['🏡','Daily help','Support with everyday routines.','daily-adult'],['☕','Company','Conversation and shared time.','company-adult'],['🚗','Home visits','Care that comes to your door.','visits-adult'],['🕒','Fees and hours','Days and times agreed with you.','fees-adult']],'adult'),
 daily:mk('Daily help','A steady hand','We follow the routine that feels comfortable and respect what a person likes to do for themselves.',[['🍲','Light meals','Simple food and drinks during our time.'],['⏰','Reminders','Gentle prompts that keep the day on track.'],['🧺','Small tasks','Light tidying around the person’s space.']],'adult'),
 company:mk('Company','Nobody should feel alone','Good company brightens a day. We take time to listen.',[['🗣️','Conversation','Unhurried talk about what matters to them.'],['🧩','Games','Cards, puzzles and favourite pastimes.'],['🚶','Short walks','Fresh air when it is suitable.']],'adult'),
 visits:mk('Home visits','Care where you feel at home','Prefer to stay at home? We can come to you.',[['1️⃣','Tell us','Your area, days and the help needed.'],['2️⃣','Meet','We visit and get to know each other.'],['3️⃣','Begin','Visits start on the times we agree.']],'adult'),
@@ -179,10 +179,10 @@ const why='<h2>Why families choose us</h2><div class="feat">'+[['✅','Reliable 
 for(const k in W){const h=`<h2>${W[k][0]}</h2><p>${W[k][1]}</p>`+why+(X[k]?'<h2>Questions families ask</h2><div class="feat">'+X[k].map(([q,a])=>`<button class="f ask" data-a="${a}"><b>${q}</b></button>`).join('')+'</div>':''),i=P[k][2].indexOf('<div class="cta">');P[k][2]=i<0?P[k][2]+h:P[k][2].slice(0,i)+h+P[k][2].slice(i)}
 function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';document.body.classList.toggle('dash',!p);page.hidden=!p;
 if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
-page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
+page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult & senior care':'Child care'}scrollTo(0,0);
 const now=who||base, a=(i,t,c='')=>`<a class="${c}" href="#${i}" ${i===now?'aria-current="page"':''}>${t}</a>`;
 const grp=(c,n,h,l)=>`<div class="grp ${c}"><h3>${h?`<a href="#${h}">${n}</a>`:n}</h3><div class="grid">${l.map(x=>`<a href="#${x[0]}" ${x[0]===k?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div></div>`;
-menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Dashboard</a>`+grp('c','Child Care','child',[['activities-child','<i>🎨</i>Activities'],['meals-child','<i>🍎</i>Meals'],['safety-child','<i>🛡️</i>Safety']])+grp('a','Adult Care','adult',[['daily-adult','<i>🏡</i>Daily help'],['company-adult','<i>☕</i>Company'],['visits-adult','<i>🚗</i>Home visits']])+grp('o','About and contact','',[['story','<i>💛</i>Our story'],['fees','<i>🕒</i>Fees and hours'],['contact','<i>📞</i>Contact us']])}
+menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Dashboard</a>`+grp('c','Child Care','child',[['activities-child','<i>🎨</i>Activities'],['meals-child','<i>🍎</i>Meals'],['safety-child','<i>🛡️</i>Safety']])+grp('a','Adult & Senior Care','adult',[['daily-adult','<i>🏡</i>Daily help'],['company-adult','<i>☕</i>Company'],['visits-adult','<i>🚗</i>Home visits']])+grp('o','About and contact','',[['story','<i>💛</i>Our story'],['fees','<i>🕒</i>Fees and hours'],['contact','<i>📞</i>Contact us']])}
 addEventListener('hashchange',()=>{note.hidden=true;show()});show();
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menu.close()});
 const shut=()=>{if(!pop.open||pop.classList.contains('out'))return;pop.classList.add('out');setTimeout(()=>{pop.close();pop.classList.remove('out')},220)};
