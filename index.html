@@ -73,9 +73,10 @@ footer{gap:2px;padding:7px}footer b{font-size:.85rem}footer a{font-size:.76rem}f
 <button onclick="location.hash='enrol'"><b>📝</b>Enrol</button></nav>
 
 </div><section id="page" class="page" hidden></section></main>
-<footer><b>Your Business Name</b><nav><a href="#privacy">Privacy</a><a href="#story">About</a><a href="#mission">Mission</a><a href="#vision">Vision</a></nav><small>© 2026 · Dundalk, Ontario</small></footer>
+<footer><nav><a href="#privacy">Privacy</a><a href="#story">About</a><a href="#mission">Mission</a><a href="#vision">Vision</a></nav><b>© <span id="yr">2026</span> Your Business Name</b></footer>
 <dialog id="menu" aria-label="Menu"></dialog>
 <script>
+yr.textContent=new Date().getFullYear();
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const go=(h,t)=>`<a class="btn pill" href="#${h}">${t}</a>`;
 const form=(k,extra)=>`<form data-s="${k}"><input name="Name" placeholder="Your name" aria-label="Your name" required><input name="Phone" type="tel" placeholder="Your phone" aria-label="Your phone" required>${extra}<textarea name="Message" rows="3" placeholder="Anything we should know?" aria-label="Message"></textarea><button class="pill">Open email to send</button></form>`;
