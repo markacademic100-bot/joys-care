@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Child Care and Adult & Senior Care, Dundalk</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<script>var m;try{m=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <style>
 :root{--ink:#16243f;--pine:#0f5c57;--plum:#564a8c;--gold:#e2b35a;--line:#16243f14}
 *{box-sizing:border-box;margin:0}
@@ -91,9 +92,28 @@ body[data-sec=adult] .ban{background-image:url(wall-adult.svg)}
 .dash .key.c{background:url(pat-child.svg) 0 0/170px,#f1faf7}.dash .key.a{background:url(pat-adult.svg) 0 0/170px,#f6f3fd}
 .dash .key h2{margin:-8px -10px 0;padding:10px;min-height:58px;color:#fff;text-shadow:0 2px 8px #000a;border-radius:10px 10px 0 0;background:url(wall-child.svg) right bottom/auto 100% no-repeat,#0f5c57}.dash .key.a h2{background:url(wall-adult.svg) right bottom/cover}
 @media(max-height:600px){.dash .key h2{min-height:0;padding:6px 10px}}
+:root[data-theme=dark]{--ink:#e9ecf6;--pine:#6fd0c2;--plum:#bcb0f5;--line:#ffffff1a;color-scheme:dark}
+:root[data-theme=dark] body{background:#0e1424}
+:root[data-theme=dark] body[data-sec=child]{background:url(pat-child.svg) 0 0/240px fixed,linear-gradient(170deg,#0d2529,#131a2c) fixed}
+:root[data-theme=dark] body[data-sec=adult]{background:url(pat-adult.svg) 0 0/240px fixed,linear-gradient(170deg,#1e1735,#1b1626) fixed}
+:root[data-theme=dark] header{background:#131b2fe6}
+:root[data-theme=dark] .page,:root[data-theme=dark] body[data-sec] .page{background:#172036f0}
+:root[data-theme=dark] .quick>*,:root[data-theme=dark] .service,:root[data-theme=dark] .cards button,:root[data-theme=dark] #menu,:root[data-theme=dark] #note,:root[data-theme=dark] #pop{background:#1b2440;color:var(--ink)}
+:root[data-theme=dark] .dash .key.c{background:#152e33}
+:root[data-theme=dark] .dash .key.a{background:#241f42}
+:root[data-theme=dark] .chips a,:root[data-theme=dark] .grid a,:root[data-theme=dark] .f,:root[data-theme=dark] details,:root[data-theme=dark] .page li,:root[data-theme=dark] .page .why li,:root[data-theme=dark] .home.alt,:root[data-theme=dark] .soft{background:#263153;color:var(--ink)}
+:root[data-theme=dark] .grp{background:#14292e}
+:root[data-theme=dark] .grp.a{background:#221d3d}
+:root[data-theme=dark] .grp.o{background:#252537}
+:root[data-theme=dark] .main a{background:#263153}
+:root[data-theme=dark] .home,:root[data-theme=dark] .grid a[aria-current]{background:#e2b35a;color:#16243f}
+:root[data-theme=dark] .page input,:root[data-theme=dark] .page textarea,:root[data-theme=dark] .page select{background:#0f1628;color:var(--ink);border-color:#56618a}
+:root[data-theme=dark] .pill,:root[data-theme=dark] .steps a{background:#e9ecf6;color:#16243f!important}
+:root[data-theme=dark] footer{background:#0a0f1d;color:#e9ecf6}
+:root[data-theme=dark] .cta a{color:#16243f}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
-<div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
+<div class="brand">Your Business Name</div><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
 <main><div id="home" style="display:contents">
 <div class="hero"><div><h1>Care for children, adults and seniors</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
 <div class="two"><article class="key c"><h2>Child Care</h2><p>Play, good food and a safe place while you are away.</p><div class="chips"><a href="#activities-child">🎨 Activities</a><a href="#meals-child">🍎 Meals</a><a href="#safety-child">🛡️ Safety</a></div><a class="see" href="#child">Explore Child Care →</a></article><article class="key a"><h2>Adult & Senior Care</h2><p>Patient support and company, at our place or yours.</p><div class="chips"><a href="#daily-adult">🏡 Daily help</a><a href="#company-adult">☕ Company</a><a href="#visits-adult">🚗 Home visits</a></div><a class="see" href="#adult">Explore Adult & Senior Care →</a></article></div><nav class="quick" aria-label="Quick actions">
@@ -201,5 +221,7 @@ const shut=()=>{if(!pop.open||pop.classList.contains('out'))return;pop.classList
 document.addEventListener('click',e=>{const q=e.target.closest('.ask');if(q){pq.textContent=q.querySelector('b').textContent;pa.textContent=q.dataset.a;const im={'Art time':['art','Crayons and a rainbow drawing'],'Building':['building','Stacked toy blocks'],'Stories':['stories','An open picture book'],'Songs':['songs','Colourful music notes']}[pq.textContent];pi.hidden=!im;if(im){pi.src=im[0]+'.svg';pi.alt=im[1]}pop.showModal()}});
 pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('a,button'))shut()});
 pop.addEventListener('cancel',e=>{e.preventDefault();shut()});
+const paint=()=>{const d=document.documentElement.dataset.theme==='dark';th.textContent=d?'☀️':'🌙';th.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
+th.onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}paint()};paint();
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
 </script></body></html>
