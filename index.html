@@ -82,6 +82,7 @@ a:active,button:active{transform:scale(.96)}}
 @media(min-width:700px){.page .feat>.f{flex-direction:column;align-items:flex-start;position:relative}.page .feat>.ask::after{position:absolute;top:10px;right:12px}}
 @media(min-width:700px){.page .feat>.ask{padding-right:34px}}
 #pi{display:block;width:100%;max-height:34vh;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.page img.photo{width:100%;height:auto;aspect-ratio:16/9;max-height:320px;object-fit:cover;border-radius:14px;margin:0}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -178,6 +179,7 @@ mission:['Care you can feel good about','Families should not have to choose betw
 vision:['A familiar, trusted name nearby','We hope to be the place neighbours mention when a friend asks where to find kind, dependable care.']};
 const why='<h2>Why families choose us</h2><div class="feat">'+[['✅','Reliable and responsible','Care you can plan around. We aim to keep to agreed times and let you know early about any change.'],['📅','Flexible scheduling','Tell us the days and hours your family needs, and we will talk through what is possible.'],['💬','Clear communication','Ask anything. We share how things went and listen to what matters to you.'],['💛','Happiness comes first','We pay attention to what makes your loved one comfortable, and shape our time around it.']].map(([i,t,a])=>`<button class="f ask" data-a="${a}"><i>${i}</i><span><b>${t}</b></span></button>`).join('')+'</div>';
 for(const k in W){const h=`<h2>${W[k][0]}</h2><p>${W[k][1]}</p>`+why+(X[k]?'<h2>Questions families ask</h2><div class="feat">'+X[k].map(([q,a])=>`<button class="f ask" data-a="${a}"><b>${q}</b></button>`).join('')+'</div>':''),i=P[k][2].indexOf('<div class="cta">');P[k][2]=i<0?P[k][2]+h:P[k][2].slice(0,i)+h+P[k][2].slice(i)}
+for(const [k,a] of [['adult','An older hand resting on a walking stick'],['meals','Pancakes with fresh berries'],['visits','A cup of tea on a wooden table']]){const i=P[k][2];P[k][2]=`<img class="photo" src="${k}.jpg" alt="${a}">`+i}
 function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';document.body.classList.toggle('dash',!p);page.hidden=!p;
 if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
 page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult & senior care':'Child care'}scrollTo(0,0);
