@@ -55,6 +55,12 @@ footer{height:auto;flex-direction:column;gap:6px;padding:14px;background:var(--i
 .ban{background:linear-gradient(125deg,#16243f,#0f5c57);color:#fff;border-radius:14px;padding:18px}
 .feat{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.f{display:flex;gap:12px;align-items:center;background:#f3f1ec;border-radius:12px;padding:12px;color:var(--ink);text-decoration:none}.f i{font-style:normal;font-size:1.5rem}.f b{display:block}
 .page>a:last-child{color:var(--pine);font-weight:600}
+header{height:50px}
+footer{gap:2px;padding:7px}footer b{font-size:.85rem}footer a{font-size:.76rem}footer small{display:none}
+.dash main{padding:8px 10px;gap:8px}.dash .hero{padding:10px 14px}.dash .hero h1{font-size:1.2rem}.dash .hero p{margin-top:2px;font-size:.78rem}.dash .hero img{width:68px}
+.dash .two{gap:8px}.dash .key{padding:8px 10px}.dash .key p{display:none}.dash .chips{margin-top:6px;gap:4px}.dash .chips a{padding:5px 8px}.dash .see{margin-top:6px}.dash .quick>*{padding:5px 2px}
+@media(min-height:700px){.dash .key p{display:block;margin:2px 0}.dash .hero{padding:16px}.dash .hero img{width:96px}.dash .chips a{padding:8px}}
+@media(max-height:540px){.dash .hero{display:none}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -65,7 +71,7 @@ footer{height:auto;flex-direction:column;gap:6px;padding:14px;background:var(--i
 <a class="btn" href="sms:+16475306003"><b>💬</b>Text</a>
 <a class="btn" href="mailto:joyona65@yahoo.com?subject=Visit%20request"><b>📅</b>Book visit</a>
 <button onclick="location.hash='enrol'"><b>📝</b>Enrol</button></nav>
-<div class="cta"><h2>Looking for care?</h2><p>Meet us and see if we are the right fit for your family.</p><div><a href="#book">Book a visit</a><a href="#contact">Ask a question</a></div></div>
+
 </div><section id="page" class="page" hidden></section></main>
 <footer><b>Your Business Name</b><nav><a href="#privacy">Privacy</a><a href="#story">About</a><a href="#mission">Mission</a><a href="#vision">Vision</a></nav><small>© 2026 · Dundalk, Ontario</small></footer>
 <dialog id="menu" aria-label="Menu"></dialog>
@@ -94,7 +100,7 @@ privacy:['Privacy','Your information',`<p>This website has no accounts and does 
 book:['Book a visit','Meet us first',form('Visit request',care+'<input name="Preferred day" type="date" aria-label="Preferred day">')],
 enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
 contact:['Contact us','We would love to hear from you',F([['📞','Call','647-530-6003','call'],['✉️','Email','joyona65@yahoo.com','mail']]).replace('#call','tel:+16475306003').replace('#mail','mailto:joyona65@yahoo.com')+form('Question',care)]};
-function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';page.hidden=!p;
+function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';document.body.classList.toggle('dash',!p);page.hidden=!p;
 if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
 page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
 const now=who||base, a=(i,t,c='')=>`<a class="${c}" href="#${i}" ${i===now?'aria-current="page"':''}>${t}</a>`;
