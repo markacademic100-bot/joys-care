@@ -46,51 +46,61 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .key.a{border-top-color:var(--plum)}.key.o{border-top-color:var(--gold)}.key a{color:inherit;text-decoration:none}
 .key ul{list-style:disc;padding-left:16px;margin-top:4px}.key li a{display:block;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
 .key.o ul{display:flex;flex-wrap:wrap;column-gap:26px}
+.grid a{flex-direction:column}.grid i{font-style:normal;font-size:1.05rem}
+header{z-index:3}.bell{position:relative}.bell em{position:absolute;top:2px;right:6px;width:8px;height:8px;border-radius:9px;background:#e5536f}
+#note{position:absolute;right:10px;top:52px;width:260px;background:#fff;border-radius:14px;box-shadow:0 14px 40px #0003;padding:6px}#note a{display:block;padding:10px;color:var(--ink);text-decoration:none}
+footer{height:auto;flex-direction:column;gap:6px;padding:14px;background:var(--ink);color:#fff}footer b{font:600 1rem Fraunces,serif}footer a{color:#fff;text-decoration:none;padding:0 10px;border-left:1px solid #ffffff55}footer a:first-child{border:0}footer small{opacity:.7}
+.key p{font-size:.82rem;margin:4px 0 8px}.chips{display:grid;gap:5px}.chips a{background:#f3f1ec;border-radius:9px;padding:7px 8px;font-weight:600;font-size:.8rem}.see{display:block;margin-top:9px;font-weight:600;color:var(--pine)!important;font-size:.8rem}.a .see{color:var(--plum)!important}
+.cta{background:linear-gradient(125deg,#16243f,#564a8c);color:#fff;border-radius:16px;padding:16px;display:grid;gap:8px}.cta div{display:flex;gap:8px;flex-wrap:wrap}.cta a{background:var(--gold);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:600;text-decoration:none}.cta a+a{background:#fff}
+.ban{background:linear-gradient(125deg,#16243f,#0f5c57);color:#fff;border-radius:14px;padding:18px}
+.feat{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.f{display:flex;gap:12px;align-items:center;background:#f3f1ec;border-radius:12px;padding:12px;color:var(--ink);text-decoration:none}.f i{font-style:normal;font-size:1.5rem}.f b{display:block}
+.page>a:last-child{color:var(--pine);font-weight:600}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
-<div class="brand">Your Business Name</div><a class="btn pill" href="#contact">Contact</a></header>
+<div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
 <main><div id="home" style="display:contents">
 <div class="hero"><div><h1>Care for children and adults</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
-<p class="cap">Kind, patient care for children and adults. Choose what you need below, or book a visit to meet us.</p><div class="two"><article class="key c"><h2><a href="#child">Child Care</a></h2><ul><li><a href="#activities-child">Activities</a></li><li><a href="#meals-child">Meals</a></li><li><a href="#safety-child">Safety</a></li></ul></article><article class="key a"><h2><a href="#adult">Adult Care</a></h2><ul><li><a href="#daily-adult">Daily help</a></li><li><a href="#company-adult">Company</a></li><li><a href="#visits-adult">Home visits</a></li></ul></article></div><nav class="quick" aria-label="Quick actions">
+<div class="two"><article class="key c"><h2>Child Care</h2><p>Play, good food and a safe place while you are away.</p><div class="chips"><a href="#activities-child">🎨 Activities</a><a href="#meals-child">🍎 Meals</a><a href="#safety-child">🛡️ Safety</a></div><a class="see" href="#child">Explore Child Care →</a></article><article class="key a"><h2>Adult Care</h2><p>Patient support and company, at our place or yours.</p><div class="chips"><a href="#daily-adult">🏡 Daily help</a><a href="#company-adult">☕ Company</a><a href="#visits-adult">🚗 Home visits</a></div><a class="see" href="#adult">Explore Adult Care →</a></article></div><nav class="quick" aria-label="Quick actions">
 <a class="btn" href="tel:+16475306003"><b>📞</b>Call</a>
 <a class="btn" href="sms:+16475306003"><b>💬</b>Text</a>
 <a class="btn" href="mailto:joyona65@yahoo.com?subject=Visit%20request"><b>📅</b>Book visit</a>
 <button onclick="location.hash='enrol'"><b>📝</b>Enrol</button></nav>
-<article class="key o"><h2><a href="#story">About and contact</a></h2><ul><li><a href="#story">Our story</a></li><li><a href="#fees">Fees and hours</a></li><li><a href="#contact">Contact us</a></li></ul></article>
+<div class="cta"><h2>Looking for care?</h2><p>Meet us and see if we are the right fit for your family.</p><div><a href="#book">Book a visit</a><a href="#contact">Ask a question</a></div></div>
 </div><section id="page" class="page" hidden></section></main>
-<footer>Dundalk, Ontario</footer>
+<footer><b>Your Business Name</b><nav><a href="#privacy">Privacy</a><a href="#story">About</a><a href="#mission">Mission</a><a href="#vision">Vision</a></nav><small>© 2026 · Dundalk, Ontario</small></footer>
 <dialog id="menu" aria-label="Menu"></dialog>
 <script>
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const go=(h,t)=>`<a class="btn pill" href="#${h}">${t}</a>`;
 const form=(k,extra)=>`<form data-s="${k}"><input name="Name" placeholder="Your name" aria-label="Your name" required><input name="Phone" type="tel" placeholder="Your phone" aria-label="Your phone" required>${extra}<textarea name="Message" rows="3" placeholder="Anything we should know?" aria-label="Message"></textarea><button class="pill">Open email to send</button></form>`;
 const care='<select name="Service" aria-label="Service"><option>Child care</option><option>Adult care</option></select>';
+const cta=w=>`<div class="cta"><h2>Come and meet us</h2><p>See how we care and ask anything you like.</p><div><a href="#book-${w}">Book a visit</a><a href="tel:+16475306003">Call us</a></div></div>`;
+const F=l=>'<div class="feat">'+l.map(([i,t,d,h])=>`<${h?`a href="#${h}"`:'div'} class="f"><i>${i}</i><span><b>${t}</b>${d}</span></${h?'a':'div'}>`).join('')+'</div>';
+const mk=(t,sub,intro,list,w='child')=>[t,sub,`<p>${intro}</p>`+F(list)+cta(w)];
 const P={
-child:['Child Care','Kind and patient care',`<img src="care.jpg" alt="A carer playing with three children">`+ul(['Fun activities that inspire creativity','Nutritious meals and tasty snacks','A safe and comfortable environment','Clear communication with parents'])+go('enrol','Enrol a child')],
-activities:['Activities','Play and create',ul(['Drawing and colouring','Building blocks and pretend play','Story time and songs'])],
-meals:['Meals','Food and snacks',ul(['Nutritious meals and tasty snacks','Tell us about allergies when you enrol'])],
-safety:['Safety','Peace of mind',ul(['A safe and comfortable environment','Share emergency contacts and health needs with us','Visit and ask questions before you start'])+go('book','Book a visit')],
-adult:['Adult Care','Support with respect',ul(['Friendly company and conversation','Help with daily routines','Light meals','Care at your home or at ours, as agreed'])+go('book','Ask about adult care')],
-daily:['Daily support','Help through the day',ul(['Meal times and snacks','Reminders and routines','Gentle activities'])],
-company:['Companionship','Time together',ul(['Conversation and games','Reading and music','Short walks when suitable'])],
-visits:['Home visits','We can come to you',ul(['Tell us your area, days and times','We agree on the help needed before the first visit'])+go('book','Request a visit')],
-enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
+child:mk('Child Care','Safe days full of play','Your child gets patient attention, good food and plenty to do, while you work or take time for yourself.',[['🎨','Activities','Creative play that keeps little minds busy.','activities-child'],['🍎','Meals','Nutritious meals and tasty snacks.','meals-child'],['🛡️','Safety','A safe, comfortable place to be.','safety-child'],['🕒','Fees and hours','Scheduling that fits your family.','fees-child']]),
+activities:mk('Activities','Play, create, grow','Each day mixes quiet moments with active play, so children can explore at their own pace.',[['🖍️','Art time','Drawing and colouring to express ideas.'],['🧱','Building','Blocks that practise balance and sharing.'],['📚','Stories','Reading together to grow words and imagination.'],['🎵','Songs','Music and movement to lift the mood.']]),
+meals:mk('Meals','Good food, happy children','Food is prepared with care. Tell us what your child likes and what they must avoid.',[['🥣','Meals','Nutritious food that children enjoy.'],['🍌','Snacks','Tasty bites between activities.'],['📝','Allergies','Share allergies and diet needs before the first day.']]),
+safety:mk('Safety','Your peace of mind','We want you to feel at ease from the moment you leave your child with us.',[['📞','Emergency contacts','Give us the people we should call.'],['💊','Health needs','Tell us about conditions and medicines.'],['💬','Updates','Clear communication with parents.']]),
+adult:mk('Adult Care','Support with dignity','Friendly, patient help for adults who would like company or a hand with daily life, and reassurance for their families.',[['🏡','Daily help','Support with everyday routines.','daily-adult'],['☕','Company','Conversation and shared time.','company-adult'],['🚗','Home visits','Care that comes to your door.','visits-adult'],['🕒','Fees and hours','Days and times agreed with you.','fees-adult']],'adult'),
+daily:mk('Daily help','A steady hand','We follow the routine that feels comfortable and respect what a person likes to do for themselves.',[['🍲','Light meals','Simple food and drinks during our time.'],['⏰','Reminders','Gentle prompts that keep the day on track.'],['🧺','Small tasks','Light tidying around the person’s space.']],'adult'),
+company:mk('Company','Nobody should feel alone','Good company brightens a day. We take time to listen.',[['🗣️','Conversation','Unhurried talk about what matters to them.'],['🧩','Games','Cards, puzzles and favourite pastimes.'],['🚶','Short walks','Fresh air when it is suitable.']],'adult'),
+visits:mk('Home visits','Care where you feel at home','Prefer to stay at home? We can come to you.',[['1️⃣','Tell us','Your area, days and the help needed.'],['2️⃣','Meet','We visit and get to know each other.'],['3️⃣','Begin','Visits start on the times we agree.']],'adult'),
+fees:['Fees and hours','Flexible for your family',`<p>Price depends on the service, days and times. Tell us what you need and we will reply with the details.</p>`+F([['📅','Workdays','Regular care while you work.'],['🌙','Evenings out','Ask about a date night or an appointment.'],['⏳','Time for you','Ask about a few hours of rest.']])+go('contact','Ask for a price')],
+story:mk('Our story','Care like family','We treat every person in our care like family: with kindness, patience and a listening ear.',[['🤝','Reliable','We aim to be there when we say.'],['💛','Kind','Every person is treated with respect.']]),
+mission:mk('Our mission','Why we are here','To give children and adults safe, warm care, and give their families peace of mind.',[['🛡️','Safety first','Comfort and wellbeing lead our choices.'],['💬','Open talk','Families are kept informed.']]),
+vision:mk('Our vision','Where we are going','A trusted local home of care in Dundalk, where every age feels welcome.',[['🌱','Grow','Keep learning and improving.'],['🏘️','Community','Be a neighbour families can rely on.']]),
+privacy:['Privacy','Your information',`<p>This website has no accounts and does not store what you type in its forms. A form opens your own email app, and nothing is sent until you press send.</p><p>If you email, call or text us, we receive what you share, and you can ask us to delete it.</p><p>The site is hosted by GitHub and loads fonts from Google, and those companies may record technical details such as your IP address.</p>`],
 book:['Book a visit','Meet us first',form('Visit request',care+'<input name="Preferred day" type="date" aria-label="Preferred day">')],
-fees:['Fees and hours','',`<p>Flexible scheduling to fit your needs.</p><p>The price depends on the service, days and hours. Tell us what you need.</p>`+go('contact','Ask for a price')],
-hours:['Hours','Flexible times',`<p>Flexible scheduling to fit your needs. Tell us the days and times you want.</p>`+go('book','Choose a day')],
-story:['Our story','Care like family',`<p>We treat every person in our care like family. Whether it is a busy workday or time for yourself, we are here to help.</p>`],
-contact:['Contact','Call or write',ul(['<a href="tel:+16475306003">647-530-6003</a>','<a href="mailto:joyona65@yahoo.com">joyona65@yahoo.com</a>','Dundalk, Ontario'])+form('Question',care)]};
-const inner=(w,l)=>'<div class="grid">'+l.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')+`</div><h2>How to join</h2><div class="steps"><a href="#book-${w}">1. Book a visit</a><a href="#enrol-${w}">2. Enrol</a></div>`;
-const hub=(w,h)=>h.replace(/<a class="btn pill"[^>]*>.*?<\/a>/,'');
-P.child[2]=hub('child',P.child[2])+inner('child',[['activities-child','Activities'],['meals-child','Meals'],['safety-child','Safety'],['fees-child','Fees and hours']]);
-P.adult[2]=hub('adult',P.adult[2])+inner('adult',[['daily-adult','Daily help'],['company-adult','Company'],['visits-adult','Home visits'],['fees-adult','Fees and hours']]);
+enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
+contact:['Contact us','We would love to hear from you',F([['📞','Call','647-530-6003','call'],['✉️','Email','joyona65@yahoo.com','mail']]).replace('#call','tel:+16475306003').replace('#mail','mailto:joyona65@yahoo.com')+form('Question',care)]};
 function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';page.hidden=!p;
 if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
-page.innerHTML=`<h1>${p[0]}</h1>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
+page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
 const now=who||base, a=(i,t,c='')=>`<a class="${c}" href="#${i}" ${i===now?'aria-current="page"':''}>${t}</a>`;
 const grp=(c,n,h,l)=>`<div class="grp ${c}"><h3>${h?`<a href="#${h}">${n}</a>`:n}</h3><div class="grid">${l.map(x=>`<a href="#${x[0]}" ${x[0]===k?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div></div>`;
-menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Dashboard</a>`+grp('c','Child Care','child',[['activities-child','Activities'],['meals-child','Meals'],['safety-child','Safety']])+grp('a','Adult Care','adult',[['daily-adult','Daily help'],['company-adult','Company'],['visits-adult','Home visits']])+grp('o','About and contact','',[['story','Our story'],['fees','Fees and hours'],['contact','Contact us']])}
-addEventListener('hashchange',show);show();
+menu.innerHTML=`<a class="home" href="#" ${p?'':'aria-current="page"'}>Dashboard</a>`+grp('c','Child Care','child',[['activities-child','<i>🎨</i>Activities'],['meals-child','<i>🍎</i>Meals'],['safety-child','<i>🛡️</i>Safety']])+grp('a','Adult Care','adult',[['daily-adult','<i>🏡</i>Daily help'],['company-adult','<i>☕</i>Company'],['visits-adult','<i>🚗</i>Home visits']])+grp('o','About and contact','',[['story','<i>💛</i>Our story'],['fees','<i>🕒</i>Fees and hours'],['contact','<i>📞</i>Contact us']])}
+addEventListener('hashchange',()=>{note.hidden=true;show()});show();
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menu.close()});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
 </script></body></html>
