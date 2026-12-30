@@ -61,6 +61,17 @@ footer{gap:2px;padding:7px}footer b{font-size:.85rem}footer a{font-size:.76rem}f
 .dash .two{gap:8px}.dash .key{padding:8px 10px}.dash .key p{display:none}.dash .chips{margin-top:6px;gap:4px}.dash .chips a{padding:5px 8px}.dash .see{margin-top:6px}.dash .quick>*{padding:5px 2px}
 @media(min-height:700px){.dash .key p{display:block;margin:2px 0}.dash .hero{padding:16px}.dash .hero img{width:96px}.dash .chips a{padding:8px}}
 @media(max-height:540px){.dash .hero{display:none}}
+details{background:#f3f1ec;border-radius:12px;padding:12px}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+#home>*,.page>*,.page .f,details[open] p{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+#home>:nth-child(2),.page>:nth-child(2),.page .f:nth-child(2){animation-delay:.07s}
+#home>:nth-child(3),.page>:nth-child(3),.page .f:nth-child(3){animation-delay:.14s}
+.page>:nth-child(n+4),.page .f:nth-child(n+4){animation-delay:.2s}
+#note:not([hidden]),.grp{animation:rise .35s ease backwards}
+a,button,summary{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.quick>*:hover,.chips a:hover,a.f:hover,.cta a:hover,.grid a:hover{transform:translateY(-2px);filter:brightness(.98);box-shadow:0 8px 18px #16243f1f}
+a:active,button:active{transform:scale(.96)}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <div class="brand">Your Business Name</div><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -101,6 +112,18 @@ privacy:['Privacy','Your information',`<p>This website has no accounts and does 
 book:['Book a visit','Meet us first',form('Visit request',care+'<input name="Preferred day" type="date" aria-label="Preferred day">')],
 enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
 contact:['Contact us','We would love to hear from you',F([['📞','Call','647-530-6003','call'],['✉️','Email','joyona65@yahoo.com','mail']]).replace('#call','tel:+16475306003').replace('#mail','mailto:joyona65@yahoo.com')+form('Question',care)]};
+const X={
+activities:[['What should my child wear?','Comfortable clothes that can get a little messy.'],['Can my child bring a favourite toy?','Yes, a familiar item can help them settle. Please label it.'],['My child is shy. What happens?','We start gently and let them join in when ready.']],
+meals:[['Can I pack food from home?','Ask us during your visit and we will agree what works.'],['What about allergies?','Tell us in writing before the first day, including what to do in a reaction.']],
+safety:[['Who can collect my child?','Give us the names of the people you allow, and tell us of any change.'],['What if my child feels unwell?','Please keep them at home. If it starts during care, we contact you.']],
+daily:[['How is the help planned?','We talk about the person’s routine, likes and needs before starting.'],['Is this medical care?','Ask us about any medical need first, so we can say honestly whether we can help.']],
+company:[['Can family suggest activities?','Yes. Favourite music, games and topics help us a lot.']],
+visits:[['What should be ready at home?','Emergency contacts, key routines and anything we must take care around.'],['Can the days change?','Tell us early and we will try to agree a new time.']],
+fees:[['What affects the price?','The service, the days, the hours and the level of help.'],['How do I get a price?','Send us the days and times you need.']],
+story:[['Who is this for?','Families who need child care, adult care or both.'],['How do we begin?','With a visit, so you can meet us and ask questions.']],
+mission:[['What can families expect?','Respect, clear communication and patient care.']],
+vision:[['What matters most to us?','That every person feels safe, known and welcome.']]};
+for(const k in X){const h='<h2>Good to know</h2>'+X[k].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join(''),i=P[k][2].indexOf('<div class="cta">');P[k][2]=i<0?P[k][2]+h:P[k][2].slice(0,i)+h+P[k][2].slice(i)}
 function show(){const k=location.hash.slice(1),[base,who]=k.split('-'),p=P[base];if(menu.open)menu.close();home.style.display=p?'none':'contents';document.body.classList.toggle('dash',!p);page.hidden=!p;
 if(p){const up=who&&base!==who?`<a href="#${who}">Back to ${P[who][0]}</a>`:'<a href="#">Back to dashboard</a>';
 page.innerHTML=`<div class="ban"><h1>${p[0]}</h1><p>${p[1]}</p></div>${p[2]}${up}`;const s=page.querySelector('select');if(s&&who)s.value=who==='adult'?'Adult care':'Child care'}scrollTo(0,0);
