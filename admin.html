@@ -16,6 +16,8 @@ dialog{border:0;border-radius:18px;padding:14px;width:min(94vw,400px);margin:aut
 label{display:grid;gap:3px;margin-bottom:8px;font-size:.8rem}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tiles button{min-height:44px;font-size:.76rem;padding:5px}h3{font-size:.85rem;margin:9px 0 5px;color:var(--pine)}
 .bar{display:flex;gap:8px;align-items:center;font-size:.8rem}.bar i{height:12px;border-radius:6px;background:var(--pine)}
+body{min-height:100dvh}
+body.home main{display:flex;flex-direction:column}body.home .stats{flex:1;grid-auto-rows:1fr}
 </style></head><body>
 <header><button id="mb" aria-label="Menu">☰</button><b>Admin panel</b><button id="th" aria-label="Change theme">🌓</button></header>
 <main id="m"></main><footer>Preview · records stay in this browser only</footer>
@@ -40,8 +42,8 @@ const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOStr
 const sum=a=>a.reduce((t,r)=>t+(+r.Amount||0),0);
 const paid=mo=>sum(db.invoices.filter(r=>r.Status==='Paid'&&(r.Date||'').startsWith(mo)));
 const spent=mo=>sum(db.expenses.filter(r=>(r.Date||'').startsWith(mo)));
-let q='';
-function show(){const k=location.hash.slice(1),mo=today().slice(0,7);
+let q='';const home=()=>document.body.classList.toggle('home',!location.hash.slice(1));
+function show(){home();const k=location.hash.slice(1),mo=today().slice(0,7);
 if(k==='finance'){const ms=[...new Set([...db.invoices,...db.expenses].map(r=>(r.Date||'').slice(0,7)).filter(Boolean))].sort().reverse().slice(0,6);
 const max=Math.max(1,...ms.map(x=>Math.max(paid(x),spent(x))));
 m.innerHTML=`<h2>Finance</h2><div class="stats">${[['Received (all time)',sum(db.invoices.filter(r=>r.Status==='Paid'))],['Still unpaid',sum(db.invoices.filter(r=>r.Status!=='Paid'))],['Expenses (all time)',sum(db.expenses)],['Net this month',paid(mo)-spent(mo)]].map(([a,b])=>`<div class="item"><div><small>${a}</small><b>${money(b)}</b></div></div>`).join('')}</div>`+
