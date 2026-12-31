@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin panel (preview)</title>
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--ink:#16243f;--soft:#eceef5;--line:#16243f1f;--pine:#0f5c57;--gold:#e2b35a}
+:root[data-theme=dark]{--bg:#0e1424;--card:#1a2340;--ink:#e9ecf6;--soft:#263153;--line:#ffffff1f;--pine:#6fd0c2;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{font:400 .9rem/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+button{font:600 .88rem system-ui;border:0;border-radius:10px;padding:9px 13px;background:var(--soft);color:var(--ink);cursor:pointer}.go{background:var(--pine);color:var(--card)}
+header{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}header b{flex:1}
+main{flex:1;width:100%;max-width:980px;margin:auto;padding:12px;display:grid;gap:10px;align-content:start}
+footer{text-align:center;padding:8px;font-size:.75rem;background:var(--card)}
+.warn{background:#e2b35a33;border-radius:10px;padding:7px 10px;font-size:.78rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stats button,.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;text-align:left}.stats span{display:block;font-size:1.35rem}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.item{display:flex;gap:10px;align-items:center}.item div{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;opacity:.75}
+input,select{font:inherit;font-size:16px;width:100%;padding:9px;border-radius:9px;border:1px solid #8890ad;background:var(--card);color:var(--ink)}
+dialog{border:0;border-radius:18px;padding:14px;width:min(94vw,400px);margin:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+label{display:grid;gap:3px;margin-bottom:8px;font-size:.8rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tiles button{min-height:44px;font-size:.76rem;padding:5px}h3{font-size:.85rem;margin:9px 0 5px;color:var(--pine)}
+.bar{display:flex;gap:8px;align-items:center;font-size:.8rem}.bar i{height:12px;border-radius:6px;background:var(--pine)}
+</style></head><body>
+<header><button id="mb" aria-label="Menu">☰</button><b>Admin panel</b><button id="th" aria-label="Change theme">🌓</button></header>
+<main id="m"></main><footer>Preview · records stay in this browser only</footer>
+<dialog id="d"></dialog>
+<script>
+const S={
+children:['Children',['Name','Age:number','Parent','Phone:tel','Allergies / health','Status:Enrolled|Waiting|Left']],
+adults:['Adults & seniors',['Name','Age:number','Family contact','Phone:tel','Care needs','Status:Active|Waiting|Ended']],
+bookings:['Bookings',['Name','Phone:tel','Service:Child care|Adult & senior care','Date:date','Status:New|Confirmed|Done|Cancelled']],
+attendance:['Attendance',['Name','Date:date','Time in:time','Time out:time']],
+staff:['Staff',['Name','Role','Phone:tel','Pay per hour:number']],
+tasks:['Tasks',['Task','Due:date','Status:To do|Done']],
+invoices:['Invoices',['Client','Date:date','Amount:number','Status:Unpaid|Paid','Note']],
+expenses:['Expenses',['Item','Date:date','Amount:number','Category:Food|Supplies|Wages|Rent|Transport|Other']]};
+const G=[['People',['children','adults','staff']],['Daily work',['bookings','attendance','tasks']],['Finance',['invoices','expenses','finance']]];
+let db={},broken=false;try{db=JSON.parse(localStorage.getItem('care-admin')||'{}')}catch(e){broken=true}
+for(const k in S)db[k]=db[k]||[];
+const save=()=>{try{if(!broken)localStorage.setItem('care-admin',JSON.stringify(db));else throw 0}catch(e){alert('Could not save in this browser.')}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(n);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const sum=a=>a.reduce((t,r)=>t+(+r.Amount||0),0);
+const paid=mo=>sum(db.invoices.filter(r=>r.Status==='Paid'&&(r.Date||'').startsWith(mo)));
+const spent=mo=>sum(db.expenses.filter(r=>(r.Date||'').startsWith(mo)));
+let q='';
+function show(){const k=location.hash.slice(1),mo=today().slice(0,7);
+if(k==='finance'){const ms=[...new Set([...db.invoices,...db.expenses].map(r=>(r.Date||'').slice(0,7)).filter(Boolean))].sort().reverse().slice(0,6);
+const max=Math.max(1,...ms.map(x=>Math.max(paid(x),spent(x))));
+m.innerHTML=`<h2>Finance</h2><div class="stats">${[['Received (all time)',sum(db.invoices.filter(r=>r.Status==='Paid'))],['Still unpaid',sum(db.invoices.filter(r=>r.Status!=='Paid'))],['Expenses (all time)',sum(db.expenses)],['Net this month',paid(mo)-spent(mo)]].map(([a,b])=>`<div class="item"><div><small>${a}</small><b>${money(b)}</b></div></div>`).join('')}</div>`+
+(ms.length?ms.map(x=>`<div class="item"><div><b>${x}</b>${[['In',paid(x)],['Out',spent(x)]].map(([a,v])=>`<div class="bar">${a}<i style="width:${v/max*60}%"></i>${money(v)}</div>`).join('')}</div></div>`).join(''):'<p>No money records yet.</p>');return}
+if(S[k]){const[t,f]=S[k];m.innerHTML=`<div class="row"><h2 style="flex:1">${t}</h2><button id="csv">Export CSV</button><button class="go" id="add">+ Add</button></div><input id="s" placeholder="Search" aria-label="Search" value="${esc(q)}"><div id="l" style="display:grid;gap:8px"></div>`;
+const list=()=>{const rows=db[k].map((r,i)=>[r,i]).filter(([r])=>Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase()));
+l.innerHTML=rows.map(([r,i])=>{const n=f.map(x=>x.split(':')[0]);return `<div class="item"><div><b>${esc(r[n[0]])}</b><small>${n.slice(1).filter(x=>r[x]).map(x=>esc(x)+': '+esc(r[x])).join(' · ')}</small></div><button data-e="${i}">Edit</button></div>`}).join('')||'<p>Nothing here yet.</p>'};
+list();s.oninput=()=>{q=s.value;list()};add.onclick=()=>edit(k);l.onclick=e=>{const i=e.target.dataset.e;if(i!==undefined)edit(k,+i)};
+csv.onclick=()=>{const n=f.map(x=>x.split(':')[0]),c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};get(k+'.csv',[n,...db[k].map(r=>n.map(x=>r[x]))].map(a=>a.map(c).join(',')).join('\n'))};return}
+m.innerHTML=`<div class="warn">Preview with no login. Please do not enter real people’s details yet.</div><div class="stats">${[
+['children','Children',db.children.filter(r=>r.Status==='Enrolled').length],['adults','Adults & seniors',db.adults.filter(r=>r.Status==='Active').length],
+['bookings','New bookings',db.bookings.filter(r=>r.Status==='New').length],['invoices','Unpaid',money(sum(db.invoices.filter(r=>r.Status!=='Paid')))],
+['finance','Received this month',money(paid(mo))],['finance','Net this month',money(paid(mo)-spent(mo))]].map(([h,a,b])=>`<button onclick="location.hash='${h}'">${a}<span>${b}</span></button>`).join('')}</div>
+<div class="row"><button class="go" data-a="bookings">+ Booking</button><button class="go" data-a="invoices">+ Invoice</button><button class="go" data-a="attendance">+ Attendance</button></div>
+<div class="row"><button id="bk">Backup</button><button id="rs">Restore</button><button id="demo">Sample data</button></div><input type="file" id="fi" accept=".json" hidden>`;
+m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>edit(b.dataset.a));
+bk.onclick=()=>get('care-backup.json',JSON.stringify(db));rs.onclick=()=>fi.click();
+fi.onchange=async()=>{try{const x=JSON.parse(await fi.files[0].text());if(!Object.keys(S).every(n=>Array.isArray(x[n])))throw 0;if(confirm('Replace all records with this backup?')){db=x;broken=false;save();show()}}catch(e){alert('That is not a valid backup file.')}};
+demo.onclick=()=>{if(Object.values(db).some(a=>a.length))return alert('Sample data can only be added when the panel is empty.');const t=today();
+db.children=[{Name:'Sample Child',Age:4,Parent:'Sample Parent',Status:'Enrolled'}];db.adults=[{Name:'Sample Senior',Age:78,Status:'Active'}];db.bookings=[{Name:'Sample Family',Service:'Child care',Date:t,Status:'New'}];
+db.invoices=[{Client:'Sample Parent',Date:t,Amount:400,Status:'Paid'},{Client:'Sample Family',Date:t,Amount:250,Status:'Unpaid'}];db.expenses=[{Item:'Sample groceries',Date:t,Amount:90,Category:'Food'}];save();show()}}
+function get(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
+function edit(k,i){const[t,f]=S[k],r=db[k][i]||{};
+d.innerHTML=`<h3>${i===undefined?'Add to':'Edit'} ${t}</h3><form>${f.map((x,n)=>{const[a,y='text']=x.split(':'),v=r[a]??(y==='date'?today():'');return `<label>${a}${y.includes('|')?`<select name="${a}">${y.split('|').map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${a}" type="${y}" value="${esc(v)}" ${y==='number'?'min="0" step="0.01"':''} ${n?'':'required'}>`}</label>`}).join('')}<div class="row"><button class="go">Save</button><button type="button" id="x">Cancel</button>${i===undefined?'':'<button type="button" id="del">Delete</button>'}</div></form>`;
+d.showModal();x.onclick=()=>d.close();if(i!==undefined)del.onclick=()=>{if(confirm('Delete this record?')){db[k].splice(i,1);save();d.close();show()}};
+d.querySelector('form').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));i===undefined?db[k].push(o):db[k][i]=o;save();d.close();show()}}
+mb.onclick=()=>{d.innerHTML=`<button class="go" style="width:100%" data-h="">Dashboard</button>`+G.map(([n,l])=>`<h3>${n}</h3><div class="tiles">${l.map(k=>`<button data-h="${k}">${S[k]?S[k][0]:'Reports'}</button>`).join('')}</div>`).join('');d.showModal()};
+d.addEventListener('click',e=>{const h=e.target.dataset.h;if(h!==undefined){d.close();location.hash=h}else if(e.target===d)d.close()});
+const set=t=>document.documentElement.dataset.theme=t;try{set(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){set('light')}
+th.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('theme',t)}catch(e){}};
+addEventListener('hashchange',()=>{q='';show()});show();
+</script></body></html>
