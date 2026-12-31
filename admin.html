@@ -1,13 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin panel (preview)</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Faithful Hands Admin (preview)</title>
 <style>
-:root{--bg:#f4f5fa;--card:#fff;--ink:#16243f;--soft:#eceef5;--line:#16243f1f;--pine:#0f5c57;--gold:#e2b35a}
-:root[data-theme=dark]{--bg:#0e1424;--card:#1a2340;--ink:#e9ecf6;--soft:#263153;--line:#ffffff1f;--pine:#6fd0c2;color-scheme:dark}
-*{box-sizing:border-box;margin:0}body{font:400 .9rem/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
-button{font:600 .88rem system-ui;border:0;border-radius:10px;padding:9px 13px;background:var(--soft);color:var(--ink);cursor:pointer}.go{background:var(--pine);color:var(--card)}
+@font-face{font-family:Jakarta;font-weight:400;font-display:swap;src:url(fonts/j400.woff2) format('woff2')}
+@font-face{font-family:Jakarta;font-weight:600;font-display:swap;src:url(fonts/j600.woff2) format('woff2')}
+@font-face{font-family:Jakarta;font-weight:700;font-display:swap;src:url(fonts/j700.woff2) format('woff2')}
+
+:root{--bg:#f4f5fa;--card:#fff;--ink:#1f3a2e;--soft:#eceef5;--line:#1f3a2e1f;--pine:#2f6b4f;--gold:#d6a54a}
+:root[data-theme=dark]{--bg:#101713;--card:#1a2340;--ink:#e9ecf6;--soft:#2a3b30;--line:#ffffff1f;--pine:#8fd0a8;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{font:400 .9rem/1.4 Jakarta,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+button{font:600 .88rem Jakarta,system-ui,sans-serif;border:0;border-radius:10px;padding:9px 13px;background:var(--soft);color:var(--ink);cursor:pointer}.go{background:var(--pine);color:var(--card)}
 header{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}header b{flex:1}
 main{flex:1;width:100%;max-width:980px;margin:auto;padding:12px;display:grid;gap:10px;align-content:start}
 footer{text-align:center;padding:8px;font-size:.75rem;background:var(--card)}
-.warn{background:#e2b35a33;border-radius:10px;padding:7px 10px;font-size:.78rem}
+.warn{background:#d6a54a33;border-radius:10px;padding:7px 10px;font-size:.78rem}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 .stats button,.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;text-align:left}.stats span{display:block;font-size:1.35rem}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.item{display:flex;gap:10px;align-items:center}.item div{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;opacity:.75}
@@ -19,7 +23,7 @@ label{display:grid;gap:3px;margin-bottom:8px;font-size:.8rem}
 body{min-height:100dvh}
 body.home main{display:flex;flex-direction:column}body.home .stats{flex:1;grid-auto-rows:1fr}
 </style></head><body>
-<header><button id="mb" aria-label="Menu">☰</button><b>Admin panel</b><button id="th" aria-label="Change theme">🌓</button></header>
+<header><button id="mb" aria-label="Menu">☰</button><b>Faithful Hands · Admin</b><button id="th" aria-label="Change theme">🌓</button></header>
 <main id="m"></main><footer>Preview · records stay in this browser only</footer>
 <dialog id="d"></dialog>
 <script>
