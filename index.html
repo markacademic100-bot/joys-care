@@ -4,6 +4,7 @@
 
 <script>var m;try{m=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="icons/css/fontawesome.min.css"><link rel="stylesheet" href="icons/css/brands.min.css"><link rel="stylesheet" href="icons/css/solid.min.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f3a2e">
 <style>
 @font-face{font-family:Jakarta;font-weight:400;font-display:swap;src:url(fonts/j400.woff2) format('woff2')}
 @font-face{font-family:Jakarta;font-weight:600;font-display:swap;src:url(fonts/j600.woff2) format('woff2')}
@@ -153,9 +154,16 @@ footer .social a[aria-label^=WhatsApp]{background:linear-gradient(160deg,#5ff27d
 footer .social a[data-n]::after{font-size:.5rem;right:-4px;bottom:-3px}
 @media(min-width:900px){footer{flex-wrap:nowrap;gap:0;padding:7px 24px}footer b{order:0}footer .loc{display:none}footer nav{order:1;width:260px}footer .social{order:2;width:280px}}
 @media(min-width:900px){footer b{flex:none}}
+#nt{display:block;width:100%;text-align:left;padding:10px;background:none}#nt[hidden]{display:none}
+.brand span{font-size:clamp(.72rem,3.7vw,1.05rem)}.brand em{width:32px;height:32px}header{gap:6px;padding:0 8px}header .icon{padding:4px;flex:none}
+footer{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:8px;padding:11px 14px calc(11px + env(safe-area-inset-bottom))}
+footer b{order:0;font:700 .82rem Jakarta,sans-serif;opacity:1;width:auto;flex:none;text-align:center}footer .loc{display:none}
+footer nav{order:1;width:auto;justify-content:center;gap:20px}footer .social{order:2;width:auto;justify-content:center;gap:11px}
+footer .social a,footer .social a[aria-label^=WhatsApp]{width:21px;height:21px;border-radius:6px;font-size:.72rem}
+@media(min-width:900px){footer{display:grid;grid-template-columns:1fr auto 1fr;gap:0 24px;padding:18px 32px}footer b{justify-self:start;order:0}footer nav{order:1;width:auto;gap:28px}footer .social{order:2;justify-self:end;width:auto;gap:10px}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
-<a class="brand" href="#"><em>FH</em><span>Faithful Hands<small>Care Services</small></span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
+<a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
 <main><div id="home" style="display:contents">
 <div class="hero"><div><h1>Care for children, adults and seniors</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
 <div class="two"><article class="key c"><h2>Child Care</h2><p>Play, good food and a safe place while you are away.</p><div class="chips"><a href="#activities-child">🎨 Activities</a><a href="#meals-child">🍎 Meals</a><a href="#safety-child">🛡️ Safety</a></div><a class="see" href="#child">Explore Child Care →</a></article><article class="key a"><h2>Adult & Senior Care</h2><p>Patient support and company, at our place or yours.</p><div class="chips"><a href="#daily-adult">🏡 Daily help</a><a href="#company-adult">☕ Company</a><a href="#visits-adult">🚗 Home visits</a></div><a class="see" href="#adult">Explore Adult & Senior Care →</a></article></div><nav class="quick" aria-label="Quick actions">
@@ -219,7 +227,7 @@ fees:['Fees and hours','Flexible for your family',`<p>Price depends on the servi
 story:mk('Our story','Care like family','We treat every person in our care like family: with kindness, patience and a listening ear.',[['🤝','Reliable','We aim to be there when we say.'],['💛','Kind','Every person is treated with respect.']]),
 mission:mk('Our mission','Why we are here','To give children and adults safe, warm care, and give their families peace of mind.',[['🛡️','Safety first','Comfort and wellbeing lead our choices.'],['💬','Open talk','Families are kept informed.']]),
 vision:mk('Our vision','Where we are going','A trusted local home of care in Dundalk, where every age feels welcome.',[['🌱','Grow','Keep learning and improving.'],['🏘️','Community','Be a neighbour families can rely on.']]),
-privacy:['Privacy','Your information',`<p>This website has no accounts and does not store what you type in its forms. A form opens your own email app, and nothing is sent until you press send.</p><p>If you email, call or text us, we receive what you share, and you can ask us to delete it.</p><p>The site is hosted by GitHub and loads fonts from Google, and those companies may record technical details such as your IP address.</p>`],
+privacy:['Privacy','Your information',`<p>This website has no accounts and does not store what you type in its forms. A form opens your own email app, and nothing is sent until you press send.</p><p>If you email, call or text us, we receive what you share, and you can ask us to delete it.</p><p>The site is hosted by GitHub and GitHub may record technical details such as your IP address.</p>`],
 book:['Book a visit','Meet us first',form('Visit request',care+'<input name="Preferred day" type="date" aria-label="Preferred day">')],
 enrol:['Enrol','Start here',form('Enrolment',care+'<input name="Age" placeholder="Age of person needing care" aria-label="Age">')],
 contact:['Contact us','We would love to hear from you',F([['📞','Call','647-530-6003','call'],['✉️','Email','joyona65@yahoo.com','mail']]).replace('#call','tel:+16475306003').replace('#mail','mailto:joyona65@yahoo.com')+form('Question',care)]};
@@ -267,5 +275,7 @@ pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('a,button')
 pop.addEventListener('cancel',e=>{e.preventDefault();shut()});
 const paint=()=>{const d=document.documentElement.dataset.theme==='dark';th.textContent=d?'☀️':'🌙';th.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
 th.onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}paint()};paint();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.Capacitor)navigator.serviceWorker.register('sw.js');
+const LN=window.Capacitor&&window.Capacitor.Plugins.LocalNotifications;if(LN){nt.hidden=false;nt.onclick=async()=>{const p=await LN.requestPermissions();if(p.display==='granted'){await LN.schedule({notifications:[{id:1,title:'Faithful Hands Care Services',body:'Notifications are on. Book a visit whenever you are ready.',schedule:{at:new Date(Date.now()+3000)}}]});nt.textContent='✔ Notifications are on'}}}
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
 </script></body></html>
