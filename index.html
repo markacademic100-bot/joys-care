@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Faithful Hands Care Services | Child, Adult and Senior Care in Dundalk</title>
 
-<script>var m;try{m=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<script>var m;try{m=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=m||'light'</script>
 <link rel="stylesheet" href="icons/css/fontawesome.min.css"><link rel="stylesheet" href="icons/css/brands.min.css"><link rel="stylesheet" href="icons/css/solid.min.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#153f55">
 <style>
@@ -177,6 +177,13 @@ footer .legal b{order:0;border:0;padding:0;font:400 .66rem Jakarta,sans-serif;op
 @media(max-height:600px) and (max-width:899px){footer .fid p{display:none}}
 @media(min-width:900px){footer .fid{order:0;justify-self:start;text-align:left}footer .fid p{padding-left:37px;margin-top:0}footer .legal{order:3;grid-column:1/-1;flex-direction:row;justify-content:space-between;padding-top:8px}}
 @media(max-height:600px){.dash .hero{display:none}footer .fid p{display:none}footer{gap:5px;padding-top:6px;padding-bottom:5px}.dash .key h2{min-height:48px}}
+:root[data-theme=light] body,:root[data-theme=light] body[data-sec]{background:linear-gradient(170deg,#d6eef5,#eaf6f8 55%,#dcf0ec) fixed}
+:root[data-theme=light] header{background:#cbe8f1}:root[data-theme=light] footer{background:#2a6f86}
+:root[data-theme=dark] body,:root[data-theme=dark] body[data-sec]{background:#1b3947}:root[data-theme=dark] header{background:#234859}:root[data-theme=dark] footer{background:#153140}
+:root[data-theme=dark] .page,:root[data-theme=dark] body[data-sec] .page,:root[data-theme=dark] .quick>*,:root[data-theme=dark] #menu,:root[data-theme=dark] #note,:root[data-theme=dark] #pop{background:#27505f}
+:root[data-theme=dark] .dash .key.c{background:#25535a}:root[data-theme=dark] .dash .key.a{background:#2d4a6a}
+:root[data-theme=dark] .chips a,:root[data-theme=dark] .grid a,:root[data-theme=dark] .f,:root[data-theme=dark] .page li,:root[data-theme=dark] .soft,:root[data-theme=dark] .main a{background:#336274}
+:root[data-theme=dark] .grp{background:#23505a}:root[data-theme=dark] .grp.a{background:#2b4766}:root[data-theme=dark] .grp.o{background:#2c4f5c}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
