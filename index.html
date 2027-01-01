@@ -359,6 +359,29 @@ dialog,#menu.fm .mb,#note{overscroll-behavior:contain}
 .fm .small{flex:none;font-size:.68rem}
 .fm .dock{flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));font-size:.72rem;gap:6px}.fm .dock i{display:inline-block;font-size:.95rem;margin:0 5px 0 0}.fm .dock a{padding:8px 2px;white-space:nowrap}.fm .dock .bk{margin:0;padding:8px 2px;border-radius:12px}
 @media(max-height:560px){.fm h3,.fm .door img{display:none}.fm .door{height:32px}.fm .small{display:none}}
+/* Inner pages in the Services style */
+:root:not([data-theme=dark]) body:not(.dash):not(.svcs){background:#aee4ff url(assets/images/care-background.jpg) center/cover fixed!important}
+body:not(.dash) .page{background:none!important;border:0;box-shadow:none;backdrop-filter:none!important;padding:4px 0;gap:10px}
+.page{--cb:#fff;--cg:linear-gradient(90deg,#d8f1ff,#eaf8ff);--ct:#0b2d63;--ob:#fff}
+:root[data-theme=dark] .page{--cb:#ffffff33;--cg:linear-gradient(90deg,#27505f,#2c5c70);--ct:#eef6ff;--ob:#163443}
+.page>h1,.page>h2{color:var(--ct);font-weight:700}.page>p,.page>a:last-child{color:var(--ct)}
+.page>p{background:var(--cg);border:2px solid var(--cb);border-radius:16px;padding:12px 14px}
+html body .page .ban,html body .page .feat>.f,html body .page li,html body .page .cta,html body .page form,html body .page details{position:relative;border:2px solid var(--cb);border-radius:18px;background:var(--cg);color:var(--ct);text-shadow:none;box-shadow:0 4px 12px #0b6aa826}
+html body .page .ban{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:128px;overflow:hidden;padding:12px}
+.page .ban h1{font-size:1.35rem}.page .ban p{font-size:.78rem;font-weight:700;color:#0787c4}:root[data-theme=dark] .page .ban p{color:#87CEFA}
+.page .ban>div{position:relative;width:52%}
+.sideimg{position:absolute;top:0;bottom:0;right:0;width:46%;height:100%;object-fit:cover;border-radius:0 16px 16px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+html body .page img.sideimg{margin:0;aspect-ratio:auto;max-height:none;width:46%;height:100%;border-radius:0 16px 16px 0;align-self:auto}html body .page .f img.sideimg{width:34%}
+.page .ban>div,.page .ban .orb2{z-index:1}
+.orb2{position:relative;flex:none;display:grid!important;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ob);font-size:18px!important;font-style:normal;box-shadow:0 3px 10px #0b6aa833}
+html body .page .feat>.f{flex-direction:row;align-items:center;gap:12px;min-height:92px;overflow:hidden;padding:12px}
+html body .page .feat>.f>span:not(.orb2){position:relative;min-width:0}
+html body .page .feat>.f.pic>span:not(.orb2){width:54%}.page .f .sideimg{width:36%}
+html body .page .feat>.f.ask{padding-right:40px}
+html body .page .feat>.ask::after{position:absolute;right:8px;top:calc(50% - 12px);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--ob);font-size:.9rem;margin:0}
+.page .cta h2{color:var(--ct)}.page .cta a{background:#0b2d63;color:#fff}.page .cta a+a{background:#fff;color:#0b2d63}
+.page form{padding:14px}.page .steps a,.page form .pill{background:#0b2d63;color:#fff!important}
+@media(min-width:700px){html body .page .feat>.f{flex:1 1 240px}html body .page .ban{min-height:170px;padding:22px 28px}.page .ban h1{font-size:2rem}.page .ban p{font-size:.95rem}.page .orb2.lg{width:72px;height:72px;font-size:30px!important}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -508,4 +531,14 @@ ${set('a',[['daily-adult','fa-house','#f59e0b','Daily help'],['company-adult','f
  pick();label()}
 menu.showModal=()=>{build();open()};
 })()</script>
-</body></html>
+<script>(()=>{
+const I={'🎨':['palette','#ec5f9a'],'🖍':['pencil','#f29a38'],'🍎':['apple-whole','#e53935'],'🛡':['shield-heart','#1e88e5'],'🕒':['clock','#0787c4'],'🏡':['house','#2e9e6b'],'☕':['mug-hot','#a0673c'],'🚗':['car','#e53935'],'🧱':['cubes','#f29a38'],'📚':['book-open','#7a63c0'],'🎵':['music','#ec5f9a'],'🥣':['bowl-food','#f29a38'],'🍌':['cookie-bite','#d9a400'],'📝':['clipboard-list','#0787c4'],'📞':['phone','#e53935'],'💊':['pills','#2e9e6b'],'💬':['comments','#1e88e5'],'🍲':['bowl-food','#f29a38'],'⏰':['bell','#d9a400'],'🧺':['basket-shopping','#7a63c0'],'🗣':['comments','#1e88e5'],'🧩':['puzzle-piece','#2e9e6b'],'🚶':['person-walking','#0787c4'],'1':['1','#0787c4'],'2':['2','#0787c4'],'3':['3','#0787c4'],'📅':['calendar-days','#1e88e5'],'🌙':['moon','#7a63c0'],'⏳':['hourglass-half','#a0673c'],'🤝':['handshake','#0787c4'],'💛':['heart','#e2a400'],'🌱':['seedling','#2e9e6b'],'🏘':['house-chimney','#a0673c'],'✅':['circle-check','#2e9e6b'],'✉':['envelope','#1e88e5'],'📱':['mobile-screen','#0787c4']};
+const A='assets/images/',P2='pics/';
+const T={'Art time':P2+'art','Stories':P2+'stories','Songs':P2+'songs','Meals':A+'meal-healthy','Snacks':P2+'snacks','Allergies':P2+'allergy','Emergency contacts':P2+'phone','Updates':P2+'updates','Short walks':P2+'walks','Kind':P2+'kind','Safety first':P2+'safety','Open talk':P2+'talk','Grow':P2+'grow','Reminders':A+'reminders','Small tasks':A+'small-tasks','Daily help':A+'daily-support','Activities':P2+'art','Safety':A+'safety-hands','Company':'visits','Home visits':'visits','Fees and hours':P2+'calc','Light meals':A+'meal-healthy','Conversation':'visits','Reliable':P2+'kind'};
+const B={child:[A+'reading-children','children'],activities:[P2+'art','palette'],meals:[A+'meal-healthy','apple-whole'],safety:[A+'safety-hands','shield-heart'],adult:[A+'senior-care-photo','hand-holding-heart'],daily:[A+'daily-support','house'],company:['visits','mug-hot'],visits:['visits','car'],fees:[P2+'calc','clock'],story:[P2+'kind','heart'],mission:[P2+'grow','bullseye'],vision:[P2+'walks','eye'],contact:[P2+'talk','phone'],enrol:[P2+'pencils','clipboard-list'],book:[P2+'bag','calendar-days'],privacy:[P2+'safety','lock'],terms:[P2+'stories','file-lines']};
+const img=src=>{const m=new Image();m.src=src+'.jpg';m.alt='';m.className='sideimg';m.onerror=()=>m.remove();return m};
+const orb=(n,c,x='')=>{const s=document.createElement('span');s.className='orb2 '+x;s.setAttribute('aria-hidden','true');if(/^[0-9]$/.test(n)){s.textContent=n;s.style.cssText='font-weight:800;color:'+c}else s.innerHTML=`<i class="fa-solid fa-${n}" style="color:${c}"></i>`;return s};
+function skin(){const k=location.hash.slice(1).split('-')[0],ban=page.querySelector('.ban');if(!ban||ban.querySelector('.orb2'))return;const b=B[k];
+if(b){const d=document.createElement('div');d.append(...ban.childNodes);ban.append(orb(b[1],'#0787c4','lg'),d,img(b[0]));page.querySelectorAll('img.photo').forEach(x=>x.remove())}
+page.querySelectorAll('.feat>.f').forEach(f=>{const i=f.querySelector(':scope>i'),t=f.querySelector('b')?.textContent;if(i){const key=i.textContent.replace(/[\uFE0F\u20E3]/g,''),v=I[key];if(v)i.replaceWith(orb(v[0],v[1]))}if(T[t]){f.classList.add('pic');f.append(img(T[t]))}})}
+addEventListener('hashchange',skin);skin()})()</script></body></html>
