@@ -205,12 +205,31 @@ footer{position:static}
 @media(max-width:699px){.dash .hero{display:none}.svc{min-height:180px}.tx .p{display:block}}
 @media(max-width:699px) and (max-height:700px){.svc{min-height:128px}.tx .p{display:none}}
 @media(min-width:700px){.tx .p2{display:block}}
+/* Home design */
+body.dash{height:auto!important;min-height:100dvh;overflow:visible!important}
+:root:not([data-theme=dark]) body.dash{background:radial-gradient(120% 60% at 50% 0,#b8e8ff,#e6f6ff 60%,#c4ebff)!important}
+body.dash main{display:block!important;overflow:visible!important;max-width:1100px;margin:0 auto;padding:10px}
+body.dash #home>.hero{display:none!important}
+body.dash #home .two{display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:14px;flex:none}
+@media(min-width:760px){body.dash #home .two{grid-template-columns:1fr 1fr!important}}
+#home .fc{display:flex;flex-direction:column;gap:8px}
+#home .top{display:flex;flex-direction:column;flex:1;border-radius:20px;overflow:hidden;background:#0b3654;color:#fff;text-decoration:none;border:2px solid #fff;box-shadow:0 10px 24px #0b365433}
+#home .top img{width:100%;height:auto;display:block}
+#home .top .panel{flex:1;border-radius:0;background:linear-gradient(135deg,#17506e,#082c47);padding:12px;display:flex;gap:10px;align-items:center}
+#home .tx .p{display:block!important;font-size:.74rem;line-height:1.4}
+#home .tx strong{font-size:1.25rem}#home .tag{color:#35e6f0;font-size:.78rem;border-bottom:1px solid #35e6f066;padding-bottom:5px;margin-bottom:3px}
+#home .list{background:#fff;border-radius:18px;padding:6px 8px 8px;box-shadow:0 8px 20px #0b36541f}
+#home .row{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 8px;border-bottom:1px solid #e2f1fb;color:#0b2d63;font-weight:700;text-decoration:none}
+#home .row i{margin-left:auto;font-style:normal;font-size:1.3rem}
+#home .go{display:block;margin-top:6px;padding:11px;text-align:center;border-radius:12px;background:linear-gradient(#d4f3ff,#a9e4ff);color:#0b2d63;font-weight:800;text-decoration:none}
+body.dash #home .quick{margin-top:14px}body.dash #home .quick>*{padding:10px 2px;background:#fff;color:#0b2d63}
+@media(prefers-reduced-motion:no-preference){#home .fc,#home .quick{animation:up .55s ease both}#home .fc+.fc{animation-delay:.08s}#home .quick{animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(16px)}}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
 <main><div id="home" style="display:contents">
 <div class="hero"><div><h1>Care for children, adults and seniors</h1><p>Two services, one caring home in Dundalk.</p></div><img src="care.jpg" alt="A carer playing with children"></div>
-<div class="two"><a class="svc c" href="#child"><span class="panel"><span class="ic" aria-hidden="true"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-book-open-reader"></i></span><span class="tx"><strong>Child Care</strong><span class="tag">Quality care, confident learning, <em>brighter futures.</em></span><span class="p">A safe, stimulating and caring environment for every child.</span><span class="p p2">Personalised attention to support growth, creativity and development.</span></span></span></a><a class="svc a" href="#adult"><span class="panel"><span class="ic" aria-hidden="true"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-wheelchair"></i></span><span class="tx"><strong>Adult &amp; Senior Care</strong><span class="tag">Attentive care, greater independence, <em>better living.</em></span><span class="p">Personalised support designed around comfort, dignity and individual needs.</span><span class="p p2">Reliable assistance, attentive service and care you can trust.</span></span></span></a></div>
+<div class="two"><article class="fc"><a class="top" href="#child"><img src="assets/images/child-care-photo.jpg" alt="Child Care" width="660" height="192"><span class="panel"><span class="ic" aria-hidden="true"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-book-open-reader"></i></span><span class="tx"><strong>Child Care</strong><span class="tag">Quality care, confident learning, brighter futures.</span><span class="p">A safe, stimulating and professionally managed environment for every child.</span><span class="p">Personalised attention to support growth, creativity and development.</span></span></span></a><div class="list"><a class="row" href="#activities-child"><span aria-hidden="true">🎨</span>Activities<i aria-hidden="true">›</i></a><a class="row" href="#meals-child"><span aria-hidden="true">🍎</span>Meals<i aria-hidden="true">›</i></a><a class="row" href="#safety-child"><span aria-hidden="true">🛡️</span>Safety<i aria-hidden="true">›</i></a><a class="go" href="#child">Explore Child Care →</a></div></article><article class="fc"><a class="top" href="#adult"><img src="assets/images/senior-care-photo.jpg" alt="Adult &amp; Senior Care" width="660" height="192"><span class="panel"><span class="ic" aria-hidden="true"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-wheelchair"></i></span><span class="tx"><strong>Adult &amp; Senior Care</strong><span class="tag">Professional care, greater independence, better living.</span><span class="p">Personalised support designed around comfort, dignity and individual needs.</span><span class="p">Reliable assistance, attentive service and quality care you can trust.</span></span></span></a><div class="list"><a class="row" href="#daily-adult"><span aria-hidden="true">🏠</span>Daily help<i aria-hidden="true">›</i></a><a class="row" href="#company-adult"><span aria-hidden="true">💼</span>Company<i aria-hidden="true">›</i></a><a class="row" href="#visits-adult"><span aria-hidden="true">🚗</span>Home visits<i aria-hidden="true">›</i></a><a class="go" href="#adult">Explore Adult &amp; Senior Care →</a></div></article></div>
 <nav class="quick" aria-label="Quick actions">
 <a class="btn" href="tel:+16475306003"><b>📞</b>Call</a>
 <a class="btn" href="sms:+16475306003"><b>💬</b>Text</a>
