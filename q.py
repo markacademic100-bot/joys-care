@@ -5,23 +5,20 @@ Q={'Art time':'crayons drawing','Building':'lego bricks','Stories':'children boo
 os.makedirs('c',exist_ok=True);H={'User-Agent':'care-site/1.0'}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=30).read()
 names=list(Q)
-def search(q,extra):
-    for attempt in range(3):
-        try:
-            r=json.loads(get('https://api.openverse.org/v1/images/?page_size=10&license=cc0,pdm&category=photograph&q='+urllib.parse.quote(q)+extra))['results'];time.sleep(13);return r
-        except Exception as e: print(q,e,flush=True);time.sleep(75)
-    return []
+def search(q):
+    u='https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=25&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=960&gsrsearch='+urllib.parse.quote(q+' filetype:bitmap haswbstatement:P275=Q6938433')
+    try: return sorted(json.loads(get(u)).get('query',{}).get('pages',{}).values(),key=lambda p:p['index'])
+    except Exception as e: print(q,e);return []
+H={'User-Agent':'care-site-photos/1.0 (https://github.com/markacademic100-bot/joys-care)'}
 for n,t in enumerate(names):
-    got=sum(os.path.exists(f'c/{n:02d}-{k}.jpg') for k in range(3))
-    if got: continue
-    for extra in ['&source=stocksnap,rawpixel','']:
-        if got: break
-        for x in search(Q[t],extra):
-            if got>=2: break
-            try:
-                im=Image.open(io.BytesIO(get(x['url']))).convert('RGB')
-                if im.width<500 or im.width<im.height: continue
-                im.thumbnail((800,800));im.save(f'c/{n:02d}-{got}.jpg',quality=78);got+=1
-            except Exception: pass
+    if n<8: continue
+    got=0
+    for p in search(Q[t]):
+        if got>=3: break
+        i=p['imageinfo'][0];lic=i['extmetadata'].get('LicenseShortName',{}).get('value','')
+        if i['mime']!='image/jpeg' or i['width']<i['height'] or i['width']<700 or not ('CC0' in lic or 'Public domain' in lic): continue
+        try:
+            im=Image.open(io.BytesIO(get(i['thumburl']))).convert('RGB');im.thumbnail((800,800));im.save(f'c/{n:02d}-{got}.jpg',quality=78);got+=1;time.sleep(1)
+        except Exception as e: print(e);time.sleep(5)
     print(n,t,got,flush=True)
 json.dump(names,open('c/names.json','w'))
