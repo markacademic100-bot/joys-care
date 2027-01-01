@@ -337,6 +337,28 @@ body{--u:clamp(.5px,min(.058vw,.105vh),.78px)}
 .fm .dock{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:end;gap:8px;padding:14px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);text-align:center;font-weight:800;font-size:.8rem}
 .fm .dock i{display:block;font-size:1.25rem;margin-bottom:3px}.fm .dock .bk{margin-top:-6px;padding:12px 6px;border-radius:20px;background:#f2b705;color:#0b2d63;box-shadow:0 6px 16px #f2b70566}
 .fm [aria-current=page]{outline:2px solid #1e88e5;outline-offset:2px}
+/* Pop-ups keep their own scroll; the page behind stays still */
+html:has(dialog[open]),html body:has(dialog[open]){overflow:hidden!important}
+dialog,#menu.fm .mb,#note{overscroll-behavior:contain}
+#pop{max-height:calc(100dvh - 24px);box-sizing:border-box;overflow-y:auto}
+#pop #pi{max-height:26dvh;width:100%;object-fit:cover}
+#note{max-height:calc(100dvh - 70px);overflow-y:auto}
+/* Compact menu */
+.fm .chips{grid-template-columns:repeat(6,1fr)!important}.fm .chips a{grid-column:span 2}.fm .chips a:nth-child(n+4){grid-column:span 3}
+#menu.fm{width:min(320px,calc(100% - 24px));max-height:calc(100dvh - 16px)}
+@media(min-width:760px){#menu.fm{margin:8px auto auto 12px;border-radius:22px}}
+.fm .mh{padding:8px 12px 10px;border-radius:0;flex:none}.fm .mh em{width:30px;height:30px;font-size:.75rem}.fm .mh strong{font-size:.9rem}.fm .mh button{width:28px;height:28px}
+.fm .mb{padding:8px 10px;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto}
+.fm .dash-link{display:flex;justify-content:space-between;flex:none;padding:8px 14px;border-radius:12px;background:#87CEFA;color:#0b2d63;font-weight:700;font-size:.85rem;text-decoration:none}
+.fm h3{font-size:.8rem;margin:0}.fm .doors{gap:8px;flex:none}.fm .door{height:58px;border-radius:14px;border-width:2px}.fm .door span{padding:8px 6px 3px;font-size:.8rem}
+.fm .set{gap:6px;flex:none}.fm .set a{padding:5px 2px;border-radius:12px;background:var(--card,#87CEFA22);font-size:.74rem}
+.fm .set a i{width:auto;height:auto;margin:0 auto 2px;background:none;box-shadow:none;font-size:1.05rem}.fm .set a:nth-child(2){transform:none}
+.fm .pair{margin:0;gap:6px;flex:none}.fm .pair a{padding:6px;border-radius:10px;font-size:.78rem}
+.fm .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:none;text-align:center}.fm .chips a{padding:5px 2px;border-radius:10px;font-size:.72rem}
+.fm .tools{gap:6px;flex:none}.fm .tools button{flex:1;padding:5px;font-size:.74rem}
+.fm .small{flex:none;font-size:.68rem}
+.fm .dock{flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));font-size:.72rem;gap:6px}.fm .dock i{display:inline-block;font-size:.95rem;margin:0 5px 0 0}.fm .dock a{padding:8px 2px;white-space:nowrap}.fm .dock .bk{margin:0;padding:8px 2px;border-radius:12px}
+@media(max-height:560px){.fm h3,.fm .door img{display:none}.fm .door{height:32px}.fm .small{display:none}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -469,7 +491,7 @@ function build(){
  const door=(id,img,t)=>`<button class="door" data-who="${id}"><img src="${img}" alt=""><span>${t}</span></button>`;
  menu.className='fm';
  menu.innerHTML=`<div class="mh"><a href="#" aria-label="Home"><em>FH</em></a><strong>How can we help?</strong><button data-x aria-label="Close menu">✕</button></div>
-<div class="mb"><h3>Who are you caring for?</h3><div class="doors">${door('c','pics/pencils.jpg','My child')}${door('a','adult.jpg','My loved one')}</div>
+<div class="mb"><a class="dash-link" href="#"><span>Dashboard</span><span>→</span></a><h3>Who are you caring for?</h3><div class="doors">${door('c','pics/pencils.jpg','My child')}${door('a','adult.jpg','My loved one')}</div>
 ${set('c',[['activities-child','fa-palette','#ec5f9a','Activities'],['meals-child','fa-apple-whole','#e53935','Meals'],['safety-child','fa-shield-halved','#1e88e5','Safety']])}
 ${set('a',[['daily-adult','fa-house','#f59e0b','Daily help'],['company-adult','fa-mug-hot','#a1663f','Company'],['visits-adult','fa-car-side','#e53935','Home visits']])}
 <div class="pair">${link('services','All services →')}${link('enrol','Enrol')}</div>
