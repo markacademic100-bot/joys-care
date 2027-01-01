@@ -208,14 +208,14 @@ footer{position:static}
 /* Home: mockup proportions, always one screen. --u is one mockup pixel, scaled down. */
 body.dash{--u:clamp(.5px,min(.058vw,.105vh),.78px);height:100vh!important;height:100dvh!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column}
 :root:not([data-theme=dark]) body.dash{background:#aee4ff url(assets/images/home-bg.svg) center/cover!important}
-:root:not([data-theme=dark]) body.dash header,:root:not([data-theme=dark]) body.dash footer{background:linear-gradient(#e6f8ffee,#b9e7ffee)!important;border:1px solid #fff!important;box-shadow:0 4px 12px #0b6aa826}
-:root:not([data-theme=dark]) body.dash header *{color:#0b2d63}
-body.dash header em,body.dash footer .brand em{color:#ffd23f!important;background:#0b3f6e!important;border:2px solid #ffd23f}
-body.dash header,body.dash footer,body.dash main{flex:none;box-sizing:border-box;margin:0 auto!important;width:calc(100% - 16px)}
-body.dash header{margin-top:6px!important;border-radius:99px;padding:3px 14px!important;gap:10px!important;min-height:0}
-body.dash footer{margin-bottom:6px!important;border-radius:18px}
-body.dash header .brand span{font-size:15px!important;font-weight:800}body.dash header .brand em{width:30px;height:30px;font-size:.72rem}
-body.dash header .icon{font-size:1.05rem!important;padding:4px 6px!important}
+:root:not([data-theme=dark]) body header,:root:not([data-theme=dark]) body footer{background:linear-gradient(#e6f8ffee,#b9e7ffee)!important;border:1px solid #fff!important;box-shadow:0 4px 12px #0b6aa826}
+:root:not([data-theme=dark]) body header *{color:#0b2d63}
+body header em,body footer .brand em{color:#ffd23f!important;background:#0b3f6e!important;border:2px solid #ffd23f}
+body header,body footer,body.dash main{flex:none;box-sizing:border-box;margin:0 auto!important;width:calc(100% - 16px)}
+body header{margin-top:6px!important;border-radius:99px;padding:3px 14px!important;gap:10px!important;min-height:0}
+body footer{margin-bottom:6px!important;border-radius:18px}
+body header .brand span{font-size:15px!important;font-weight:800}body header .brand em{width:30px;height:30px;font-size:.72rem}
+body header .icon{font-size:1.05rem!important;padding:4px 6px!important}
 body.dash main{flex:1 1 0!important;min-height:0;display:flex!important;flex-direction:column;background:none!important;padding:8px 0!important;overflow:hidden!important}
 body.dash main::before,body.dash main::after,body.dash #home>.hero{display:none!important}
 body.dash #home{display:flex!important;flex-direction:column;flex:1;min-height:0;gap:8px}
@@ -230,19 +230,19 @@ body.dash #home .two{display:grid!important;flex:1 1 0!important;min-height:0;ga
 #home .row .ci{font-size:13px;margin:0;width:auto;font-style:normal}#home .row>i:last-child:not(.ci),#home .go{display:none}
 body.dash #home .quick{flex:none;margin:0;padding:0;gap:6px}
 body.dash #home .quick>*{padding:4px 2px;background:#fff;color:#0b2d63;font-size:11px!important;border-radius:11px}#home .quick .ci{font-size:15px}#home .quick b{font-size:inherit}
-body.dash footer{display:flex!important;flex-direction:column;align-items:center;gap:3px!important;padding:5px 8px!important}
-body.dash footer .fid{display:none}body.dash footer>*{margin:0!important}
-body.dash footer>nav{display:flex;gap:16px}body.dash footer>nav a{padding:0;border:0;font-size:11px}
-body.dash footer .social{display:flex;gap:10px}body.dash footer .social a{width:24px;height:24px;font-size:.75rem}
-body.dash footer .social [data-n="2"],footer .social a[data-n]::after{display:none}
-body.dash footer .legal{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 10px;border:0;padding:0}body.dash footer .legal,body.dash footer .legal *{font-size:9.5px!important}
-@media(max-height:620px) and (max-width:759px){#home .ic{display:none}body.dash footer .legal b{display:none!important}}
+body footer{display:flex!important;flex-direction:column;align-items:center;gap:3px!important;padding:5px 8px!important}
+body footer .fid{display:none}body footer>*{margin:0!important}
+body footer>nav{display:flex;gap:16px}body footer>nav a{padding:0;border:0;font-size:11px}
+body footer .social{display:flex;gap:10px}body footer .social a{width:24px;height:24px;font-size:.75rem}
+body footer .social [data-n="2"],footer .social a[data-n]::after{display:none}
+body footer .legal{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 10px;border:0;padding:0}body footer .legal,body footer .legal *{font-size:9.5px!important}
+@media(max-height:620px) and (max-width:759px){#home .ic{display:none}body footer .legal b{display:none!important}}
 @media(min-width:760px){
- body.dash header,body.dash footer,body.dash main{width:min(calc(var(--u)*1370),calc(100% - 24px))}
- body.dash header{width:min(calc(var(--u)*1630),calc(100% - 24px));padding:calc(var(--u)*6) calc(var(--u)*30)!important}
- body.dash footer{width:min(calc(var(--u)*1630),calc(100% - 24px))}
- body.dash header .brand span{font-size:calc(var(--u)*28)!important}body.dash header .brand em{width:calc(var(--u)*50);height:calc(var(--u)*50);font-size:calc(var(--u)*20)}
- body.dash header .icon{font-size:calc(var(--u)*28)!important}
+ body header,body footer,body.dash main{width:min(calc(var(--u)*1370),calc(100% - 24px))}
+ body header{width:min(calc(var(--u)*1630),calc(100% - 24px));padding:calc(var(--u)*6) calc(var(--u)*30)!important}
+ body footer{width:min(calc(var(--u)*1630),calc(100% - 24px))}
+ body header .brand span{font-size:calc(var(--u)*28)!important}body header .brand em{width:calc(var(--u)*50);height:calc(var(--u)*50);font-size:calc(var(--u)*20)}
+ body header .icon{font-size:calc(var(--u)*28)!important}
  body.dash main{padding:calc(var(--u)*16) 0!important}
  body.dash #home{gap:calc(var(--u)*20)}
  body.dash #home .two{grid-template-columns:1fr 1fr!important;grid-template-rows:1fr;gap:calc(var(--u)*22)}
@@ -256,30 +256,30 @@ body.dash footer .legal{display:flex!important;flex-wrap:wrap;justify-content:ce
  #home .go{display:block;margin-top:calc(var(--u)*6);padding:calc(var(--u)*8);font-size:calc(var(--u)*22)}
  body.dash #home .quick{gap:calc(var(--u)*24)!important;padding:0 calc(var(--u)*66)}
  body.dash #home .quick>*{font-size:calc(var(--u)*22)!important;padding:calc(var(--u)*8) 0}#home .quick .ci{font-size:calc(var(--u)*34)}
- body.dash footer{display:grid!important;grid-template-columns:auto 1fr auto;padding:calc(var(--u)*10) calc(var(--u)*46)!important;gap:calc(var(--u)*6)!important}
- body.dash footer .fid{display:block}body.dash footer .fid p{display:none}
- body.dash footer .brand span{font-size:calc(var(--u)*25)!important}body.dash footer .brand em{width:calc(var(--u)*48);height:calc(var(--u)*48);font-size:calc(var(--u)*19)}
- body.dash footer>nav{justify-content:center;gap:calc(var(--u)*44)}body.dash footer>nav a{font-size:calc(var(--u)*19)}
- body.dash footer .social{gap:calc(var(--u)*18)}body.dash footer .social a{width:calc(var(--u)*38);height:calc(var(--u)*38);font-size:calc(var(--u)*20)}
- body.dash footer .legal{grid-column:1/-1;justify-content:space-between}body.dash footer .legal,body.dash footer .legal *{font-size:max(10px,calc(var(--u)*16))!important}
+ body footer{display:grid!important;grid-template-columns:auto 1fr auto;padding:calc(var(--u)*10) calc(var(--u)*46)!important;gap:calc(var(--u)*6)!important}
+ body footer .fid{display:block}body footer .fid p{display:none}
+ body footer .brand span{font-size:calc(var(--u)*25)!important}body footer .brand em{width:calc(var(--u)*48);height:calc(var(--u)*48);font-size:calc(var(--u)*19)}
+ body footer>nav{justify-content:center;gap:calc(var(--u)*44)}body footer>nav a{font-size:calc(var(--u)*19)}
+ body footer .social{gap:calc(var(--u)*18)}body footer .social a{width:calc(var(--u)*38);height:calc(var(--u)*38);font-size:calc(var(--u)*20)}
+ body footer .legal{grid-column:1/-1;justify-content:space-between}body footer .legal,body footer .legal *{font-size:max(10px,calc(var(--u)*16))!important}
 }
 #home .top::after{content:none}#home .badge{position:absolute;z-index:1;top:8px;left:8px;padding:2px 10px;border-radius:99px;background:#0b5566;border:1px solid #35e6f0;font-weight:800;font-size:11px}
 html body.dash main,html body.dash #home,html body.dash #home .two{background:none!important;box-shadow:none!important;border:0!important}
 #home .top img{object-position:center}
-@media(max-width:759px){html body.dash header .brand{min-width:0;overflow:hidden}html body.dash header .brand span{font-size:12px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}html body.dash header .brand em{width:26px;height:26px}}
+@media(max-width:759px){html body header .brand{min-width:0;overflow:hidden}html body header .brand span{font-size:12px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}html body header .brand em{width:26px;height:26px}}
 @media(min-width:760px){#home .badge{font-size:calc(var(--u)*20);top:calc(var(--u)*14);left:calc(var(--u)*14);padding:calc(var(--u)*5) calc(var(--u)*18)}
  #home .go{text-align:center;text-decoration:none;font-weight:800;color:#0b2d63;border-radius:calc(var(--u)*14);background:linear-gradient(#d4f3ff,#a9e4ff)}}
 :root:root:root body.dash main,:root:root:root body.dash main::before{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
-@media(max-width:380px){html body.dash header .brand span{font-size:11px!important}}
+@media(max-width:380px){html body header .brand span{font-size:11px!important}}
 @media(max-width:759px){
  #home .list{display:none}body.dash #home .two{gap:8px}
  #home .top .panel{padding:8px 10px;gap:10px}#home .ic{display:flex;font-size:1.5rem}
  #home .tx strong{font-size:16px}#home .tag{font-size:11.5px}
  html body.dash #home .tx .p:nth-of-type(3){display:block!important;font-size:11px;line-height:1.35}
- html body.dash header .brand span{font-size:11.5px!important}
+ html body header .brand span{font-size:11.5px!important}
 }
 @media(max-width:759px) and (max-height:600px){html body.dash #home .tx .p{display:none!important}}
-@media(max-width:374px){html body.dash header{padding:3px 8px!important;gap:2px!important}html body.dash header .brand{gap:5px}html body.dash header .brand span{font-size:11px!important}}
+@media(max-width:374px){html body header{padding:3px 8px!important;gap:2px!important}html body header .brand{gap:5px}html body header .brand span{font-size:11px!important}}
 /* Services page: one screen, mockup layout */
 html body.dash.svcs #home{display:none!important}
 .sr{position:absolute;left:-9999px}
@@ -310,6 +310,33 @@ body.svcs main #svcs:not([hidden]){display:flex;flex-direction:column;flex:1;min
 :root:not([data-theme=dark]) body.dash.svcs{background:#aee4ff url(assets/images/care-background.jpg) center/cover!important}
 @media(min-width:760px){#svcs .three .sv{gap:calc(var(--u)*12);padding:0 calc(var(--u)*12)}#svcs .three .orb{width:calc(var(--u)*64);height:calc(var(--u)*64);font-size:calc(var(--u)*32)}
 #svcs .three .st{width:70%}#svcs .three strong{font-size:calc(var(--u)*23)}#svcs .three em{font-size:calc(var(--u)*15)}#svcs .three .st>span{font-size:calc(var(--u)*13.5);max-width:calc(var(--u)*300)}#svcs .three .st>b{margin-top:calc(var(--u)*3);padding:0 calc(var(--u)*12);font-size:calc(var(--u)*13)}#svcs .three img{width:34%}}
+body{--u:clamp(.5px,min(.058vw,.105vh),.78px)}
+:root:not([data-theme=dark]) body:not(.dash){background:#aee4ff url(assets/images/care-background.jpg) center/cover fixed!important}
+:root[data-theme=dark] body header,:root[data-theme=dark] body footer{background:#10243ce6!important;border:1px solid #ffffff22!important}
+/* Menu */
+#menu.fm{--bg:#f4fbff;--card:#fff;--tx:#0b2d63;--mu:#52708f;padding:0;margin:auto auto 0;width:min(440px,100%);max-width:100%;max-height:94dvh;border:0;border-radius:28px 28px 0 0;background:var(--bg)!important;color:var(--tx)!important;overflow:hidden}
+:root[data-theme=dark] #menu.fm{--bg:#0b1b30;--card:#15294a;--tx:#eaf6ff;--mu:#a9c3dd}
+#menu.fm[open]{display:flex;flex-direction:column;animation:sheet .35s cubic-bezier(.2,.8,.2,1)}@keyframes sheet{from{transform:translateY(100%)}}
+@media(min-width:760px){#menu.fm{margin:70px auto auto 16px;border-radius:28px}}
+.fm a{color:inherit;text-decoration:none}.fm button{font:inherit;color:inherit;border:0;cursor:pointer}
+.fm .mh{display:flex;align-items:center;gap:10px;padding:14px 16px 20px;background:linear-gradient(135deg,#8ad6ff,#d5f2ff);color:#0b2d63;border-radius:0 0 50% 50%/0 0 22px 22px}
+.fm .mh em{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0b3f6e;color:#ffd23f;border:2px solid #ffd23f;font-style:normal;font-weight:800}
+.fm .mh strong{flex:1;font-size:1.1rem}.fm .mh button{width:34px;height:34px;border-radius:50%;background:#fff;color:#0b2d63}
+.fm .mb{overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.fm h3{font-size:.95rem;margin:0}
+.fm .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm .door{position:relative;height:92px;border-radius:20px;overflow:hidden;padding:0;border:3px solid transparent;background:#0b3654}
+.fm .door img{width:100%;height:100%;object-fit:cover}.fm .door span{position:absolute;inset:auto 0 0;padding:16px 8px 6px;background:linear-gradient(transparent,#062440);color:#fff;font-weight:800}
+.fm .door[aria-pressed=true]{border-color:#f2b705}
+.fm .set{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:.8rem;font-weight:700}.fm .set[hidden]{display:none}
+.fm .set a i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;background:var(--card);font-size:1.3rem;box-shadow:0 4px 12px #0b6aa833}.fm .set a:nth-child(2){transform:translateY(8px)}
+.fm .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.fm .pair a{padding:9px;text-align:center;border-radius:14px;background:var(--card);font-weight:700;font-size:.85rem}
+.fm .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.fm .chips a{padding:6px 12px;border-radius:99px;border:1px solid #6fc3ee;font-size:.8rem}
+.fm .tools{display:flex;justify-content:center;gap:8px}.fm .tools button{padding:6px 14px;border-radius:99px;background:var(--card);font-size:.8rem}
+.fm .small{text-align:center;font-size:.72rem;color:var(--mu)}.fm .small a{margin:0 8px}
+.fm .dock{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:end;gap:8px;padding:14px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);text-align:center;font-weight:800;font-size:.8rem}
+.fm .dock i{display:block;font-size:1.25rem;margin-bottom:3px}.fm .dock .bk{margin-top:-6px;padding:12px 6px;border-radius:20px;background:#f2b705;color:#0b2d63;box-shadow:0 6px 16px #f2b70566}
+.fm [aria-current=page]{outline:2px solid #1e88e5;outline-offset:2px}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
@@ -430,4 +457,33 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.Capacitor
 const LN=window.Capacitor&&window.Capacitor.Plugins.LocalNotifications;if(LN){nt.hidden=false;nt.onclick=async()=>{const p=await LN.requestPermissions();if(p.display==='granted'){await LN.schedule({notifications:[{id:1,title:'Faithful Hands Care Services',body:'Notifications are on. Book a visit whenever you are ready.',schedule:{at:new Date(Date.now()+3000)}}]});nt.textContent='✔ Notifications are on'}}}
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:joyona65@yahoo.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent([...new FormData(f)].map(x=>x.join(': ')).join('\n'))});
 </script><script>(()=>{const s=document.getElementById('svcs');function f(){const on=location.hash==='#services';s.hidden=!on;document.body.classList.toggle('svcs',on);if(on){home.style.display='none';document.body.classList.add('dash');page.hidden=true}}addEventListener('hashchange',f);f()})()</script>
+<script>(()=>{
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+const ic=(n,c)=>`<i class="fa-solid ${n}" style="color:${c}" aria-hidden="true"></i>`;
+const open=HTMLDialogElement.prototype.showModal.bind(menu);
+function build(){
+ const k=location.hash.slice(1),cur=h=>h===k?' aria-current="page"':'';
+ const link=(h,t)=>`<a href="#${h}"${cur(h)}>${t}</a>`;
+ let who=/adult|company|visits|daily/.test(k)?'a':'c';
+ const set=(id,l)=>`<div class="set" data-set="${id}">${l.map(([h,n,c,t])=>link(h,ic(n,c)+t)).join('')}</div>`;
+ const door=(id,img,t)=>`<button class="door" data-who="${id}"><img src="${img}" alt=""><span>${t}</span></button>`;
+ menu.className='fm';
+ menu.innerHTML=`<div class="mh"><a href="#" aria-label="Home"><em>FH</em></a><strong>How can we help?</strong><button data-x aria-label="Close menu">✕</button></div>
+<div class="mb"><h3>Who are you caring for?</h3><div class="doors">${door('c','pics/pencils.jpg','My child')}${door('a','adult.jpg','My loved one')}</div>
+${set('c',[['activities-child','fa-palette','#ec5f9a','Activities'],['meals-child','fa-apple-whole','#e53935','Meals'],['safety-child','fa-shield-halved','#1e88e5','Safety']])}
+${set('a',[['daily-adult','fa-house','#f59e0b','Daily help'],['company-adult','fa-mug-hot','#a1663f','Company'],['visits-adult','fa-car-side','#e53935','Home visits']])}
+<div class="pair">${link('services','All services →')}${link('enrol','Enrol')}</div>
+<div class="chips">${link('story','Our story')}${link('mission','Mission')}${link('vision','Vision')}${link('fees','Fees and hours')}${link('contact','Contact us')}</div>
+<div class="tools"><button data-theme-btn></button><button data-install>Install app</button></div>
+<div class="small">${link('privacy','Privacy')}${link('terms','Terms')}</div></div>
+<div class="dock"><a href="tel:+16475306003">${ic('fa-phone','#e53935')}Call</a><a class="bk" href="#book">${ic('fa-calendar-days','#0b2d63')}Book a visit</a><a href="https://wa.me/16475306003" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25a244" aria-hidden="true"></i>WhatsApp</a></div>`;
+ const pick=()=>{menu.querySelectorAll('[data-set]').forEach(s=>s.hidden=s.dataset.set!==who);menu.querySelectorAll('[data-who]').forEach(d=>d.setAttribute('aria-pressed',d.dataset.who===who))};
+ const label=()=>menu.querySelector('[data-theme-btn]').textContent=document.documentElement.dataset.theme==='dark'?'☀️ Light mode':'🌙 Dark mode';
+ menu.querySelectorAll('[data-who]').forEach(d=>d.onclick=()=>{who=d.dataset.who;pick()});
+ menu.querySelector('[data-x]').onclick=()=>menu.close();
+ menu.querySelector('[data-theme-btn]').onclick=()=>{th.click();label()};
+ menu.querySelector('[data-install]').onclick=e=>{if(ask){ask.prompt();ask=null}else e.target.textContent='Use browser menu → Add to Home screen'};
+ pick();label()}
+menu.showModal=()=>{build();open()};
+})()</script>
 </body></html>
