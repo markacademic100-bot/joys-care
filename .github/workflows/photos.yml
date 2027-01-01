@@ -1,0 +1,10 @@
+name: fetch photos
+on: {push: {branches: [candidates]}}
+permissions: {contents: write}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow && python q.py
+      - run: git config user.name bot && git config user.email bot@users.noreply.github.com && git add c && git commit -m photos && git push
