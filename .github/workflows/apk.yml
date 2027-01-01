@@ -33,7 +33,7 @@ jobs:
                   c=Image.new('RGBA',w,(0,0,0,0));s=int(w[0]*.66);c.paste(src.resize((s,s)),((w[0]-s)//2,)*2);c.save(f)
               else: src.resize(w).save(f)
           x='android/app/src/main/res/values/ic_launcher_background.xml'
-          t=open(x).read().replace('#FFFFFF','#1F3A2E');open(x,'w').write(t)
+          t=open(x).read().replace('#FFFFFF','#153F55');open(x,'w').write(t)
           PY
           cd android && ./gradlew assembleDebug --no-daemon -q
           cp app/build/outputs/apk/debug/app-debug.apk $GITHUB_WORKSPACE/FaithfulHands.apk
