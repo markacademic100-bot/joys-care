@@ -18,6 +18,7 @@ jobs:
       - name: Pack the site into the app
         run: |
           rm -rf mobile/www && mkdir mobile/www
+          rm -f worker.js
           cp *.html *.js *.webmanifest *.png *.jpg *.svg mobile/www/
           cp -r assets fonts icons pics pop mobile/www/
       - run: npm ci && npx cap sync android

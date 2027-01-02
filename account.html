@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My account · Faithful Hands</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#eaf7ff;color:#0b2d63}header{display:flex;justify-content:space-between;padding:14px;background:#8ad6ff;font-weight:800}a{color:inherit}main{max-width:440px;margin:auto;padding:14px;display:grid;gap:10px}.card{background:#fff;border-radius:18px;padding:14px;display:grid;gap:9px}input,button{font:inherit;min-height:46px;width:100%;border-radius:12px;border:1px solid #bfdff2;padding:8px 12px;color:#0b2d63;background:#fff}button{font-weight:800;cursor:pointer}.go{background:#f2b705;border-color:#f2b705}label.c{display:flex;gap:8px;font-size:.85rem}label.c input{width:auto;min-height:0}small{color:#5a7795}</style></head><body>
+<header><span>My account</span><a href="./">Back to site</a></header><main id="m"><div class="card">Loading…</div></main>
+<script src="config.js"></script><script>
+const m=document.getElementById('m'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let t='';try{t=sessionStorage.getItem('fh-client')||''}catch(e){}
+const keep=v=>{t=v;try{sessionStorage.setItem('fh-client',v)}catch(e){}};
+async function api(p,method='GET',body){const r=await fetch(window.API+'/api/'+p,{method,headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:body&&JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error),{status:r.status});return j}
+function form(up){m.innerHTML=`<form class="card" id="f"><h2>${up?'Create account':'Sign in'}</h2>${up?'<input name="name" placeholder="Your name" autocomplete="name" required><input name="phone" type="tel" placeholder="Phone" autocomplete="tel">':''}<input name="email" type="email" placeholder="Email" autocomplete="email" required><input name="password" type="password" placeholder="Password${up?' (8 or more)':''}" minlength="${up?8:1}" autocomplete="${up?'new':'current'}-password" required>${up?'<label class="c"><input type="checkbox" required>I agree that Faithful Hands may store these details to manage my care services.</label>':''}<button class="go">${up?'Sign up':'Sign in'}</button><button type="button" id="sw">${up?'I already have an account':'Create an account'}</button><small id="er" role="alert"></small><small>You do not need an account to call, message or book a visit.</small></form>`;
+ sw.onclick=()=>form(!up);
+ f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));try{const r=await api(up?'signup':'login','POST',up?d:{user:d.email,password:d.password});keep(r.token);mine()}catch(x){er.textContent=x.message}}}
+async function mine(){try{const d=await api('me'),cash=v=>new Intl.NumberFormat('en-CA',{style:'currency',currency:d.currency}).format(+v||0);
+ const list=(l,f)=>l.map(r=>`<div>${f(r)}</div>`).join('')||'<small>Nothing yet.</small>';
+ m.innerHTML=`<div class="card"><h2>Hello, ${esc(d.user.name)}</h2><small>${esc(d.user.email)}</small>${d.linked.length?'':'<small>Your account is waiting to be linked to your care records. We will do this after confirming it is you.</small>'}</div>
+ <div class="card"><b>My plans</b>${list(d.subs,r=>`${esc(r.Client)}: ${esc(r.Plan)}<br><small>${esc(r.Start)} to ${esc(r.End)} · ${esc(r.Status)}</small>`)}</div>
+ <div class="card"><b>My payments</b>${list(d.invoices,r=>`${cash(r.Amount)} · ${esc(r.Status)}<br><small>${esc(r.Client)} · ${esc(r.Date)}</small>`)}</div>
+ <div class="card"><button id="out">Sign out</button><button id="del">Delete my account</button></div>`;
+ out.onclick=async()=>{await api('logout','POST').catch(()=>{});keep('');form()};
+ del.onclick=async()=>{if(confirm('Delete your sign-in account? Care records kept by Faithful Hands are not removed.')){await api('me','DELETE');keep('');form()}}}catch(x){keep('');form()}}
+api('health').then(()=>t?mine():form()).catch(()=>m.innerHTML='<div class="card"><b>Online accounts are not open yet.</b><small>Please call or message us instead.</small><a href="./#contact">Contact us</a></div>');
+</script></body></html>

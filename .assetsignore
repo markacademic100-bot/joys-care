@@ -1,0 +1,10 @@
+.git
+.github
+mobile
+node_modules
+.wrangler
+.dev.vars
+worker.js
+wrangler.jsonc
+.assetsignore
+*.md
