@@ -556,4 +556,18 @@ addEventListener('hashchange',skin);skin()})()</script><script>addEventListener(
 (()=>{let n=0,t;document.addEventListener('click',e=>{const a=e.target.closest('footer a[href*="instagram.com"]');if(!a)return;e.preventDefault();clearTimeout(t);
  if(++n>=5){n=0;location.href='admin.html';return}
  t=setTimeout(()=>{n=0;if(!window.open(a.href,'_blank'))location.href=a.href},700)},true)})()</script>
+<style>#getapp{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:#f2b705;color:#0b2d63!important;font:800 12px/1 inherit;text-decoration:none;white-space:nowrap}
+#getapp+*{margin-left:0!important}@media(max-width:400px){#getapp span{display:none}#getapp{padding:7px 9px}}</style>
+<script>/* website only: download button; the installed app never shows it */
+(()=>{const native=window.Capacitor?.isNativePlatform?.()||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const menuBtn=()=>menu.querySelector('[data-install]');
+if(native){new MutationObserver(()=>menuBtn()?.remove()).observe(menu,{childList:true,subtree:true});return}
+const url='https://github.com/markacademic100-bot/joys-care/releases/download/app/faithful-hands.apk';
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const get=e=>{e.preventDefault();e.stopImmediatePropagation();
+ if(ios)return alert('On iPhone: tap the Share button, then "Add to Home Screen".');
+ location.href=url};
+const a=document.createElement('a');a.id='getapp';a.href=url;a.setAttribute('aria-label','Download the app');a.innerHTML='<i class="fa-solid fa-download" aria-hidden="true"></i><span>Get app</span>';a.onclick=get;
+th.before(a);
+document.addEventListener('click',e=>{if(e.target.closest('#menu [data-install]'))get(e)},true)})()</script>
 </body></html>
