@@ -1,84 +1,130 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Faithful Hands Admin (preview)</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Faithful Hands Admin</title>
 <style>
-@font-face{font-family:Jakarta;font-weight:400;font-display:swap;src:url(fonts/j400.woff2) format('woff2')}
-@font-face{font-family:Jakarta;font-weight:600;font-display:swap;src:url(fonts/j600.woff2) format('woff2')}
-@font-face{font-family:Jakarta;font-weight:700;font-display:swap;src:url(fonts/j700.woff2) format('woff2')}
-
-:root{--bg:#f4f5fa;--card:#fff;--ink:#153f55;--soft:#eceef5;--line:#153f551f;--pine:#1c7887;--gold:#d6a54a}
-:root[data-theme=dark]{--bg:#0e171e;--card:#1a2340;--ink:#e9ecf6;--soft:#27414f;--line:#ffffff1f;--pine:#7fd0d8;color-scheme:dark}
-*{box-sizing:border-box;margin:0}body{font:400 .9rem/1.4 Jakarta,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
-button{font:600 .88rem Jakarta,system-ui,sans-serif;border:0;border-radius:10px;padding:9px 13px;background:var(--soft);color:var(--ink);cursor:pointer}.go{background:var(--pine);color:var(--card)}
-header{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}header b{flex:1}
-main{flex:1;width:100%;max-width:980px;margin:auto;padding:12px;display:grid;gap:10px;align-content:start}
-footer{text-align:center;padding:8px;font-size:.75rem;background:var(--card)}
-.warn{background:#d6a54a33;border-radius:10px;padding:7px 10px;font-size:.78rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
-.stats button,.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;text-align:left}.stats span{display:block;font-size:1.35rem}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.item{display:flex;gap:10px;align-items:center}.item div{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;opacity:.75}
-input,select{font:inherit;font-size:16px;width:100%;padding:9px;border-radius:9px;border:1px solid #8890ad;background:var(--card);color:var(--ink)}
-dialog{border:0;border-radius:18px;padding:14px;width:min(94vw,400px);margin:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
-label{display:grid;gap:3px;margin-bottom:8px;font-size:.8rem}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tiles button{min-height:44px;font-size:.76rem;padding:5px}h3{font-size:.85rem;margin:9px 0 5px;color:var(--pine)}
-.bar{display:flex;gap:8px;align-items:center;font-size:.8rem}.bar i{height:12px;border-radius:6px;background:var(--pine)}
-body{min-height:100dvh}
-body.home main{display:flex;flex-direction:column}body.home .stats{flex:1;grid-auto-rows:1fr}
-:root[data-theme=light]{--bg:#e3f2f7}:root[data-theme=light] header,:root[data-theme=light] footer{background:#cbe8f1}:root[data-theme=dark]{--bg:#1b3947;--card:#27505f;--soft:#336274}
-:root[data-theme=light]{--bg:#e7f5fe;--ink:#0f2f47;--pine:#0e5d8c}:root[data-theme=light] header,:root[data-theme=light] footer{background:#87CEFA}
+:root{--bg:#eaf7ff;--card:#fff;--tx:#0b2d63;--mu:#5a7795;--ln:#d6ebf8;--ac:#1e88e5}
+:root[data-theme=dark]{--bg:#0b1b30;--card:#15294a;--tx:#eaf6ff;--mu:#a9c3dd;--ln:#27436b;--ac:#6fc3ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;padding:10px 14px;background:#8ad6ff;color:#0b2d63}header b{flex:1}
+main{max-width:640px;margin:auto;padding:12px 12px 90px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+h2,h3{margin:4px 0}small{color:var(--mu);display:block}
+button,.btn,input,select,textarea{font:inherit;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);min-height:44px;padding:8px 12px}
+button,.btn{cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.go{background:#f2b705;border-color:#f2b705;color:#0b2d63}.del{color:#d32f2f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{flex-direction:column;align-items:flex-start;text-align:left}.grid span{font-size:1.35rem}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.row>*{flex:1 1 128px}button,.btn{overflow-wrap:normal;text-align:center}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.75rem;font-weight:800;background:#d5f2ff;color:#0b2d63}.bad{background:#ffd9d6;color:#a11}.warn{background:#fff1c2;color:#6b4b00}.ok{background:#d7f5dc;color:#14632a}
+.note{background:#fff1c2;color:#6b4b00;border-radius:12px;padding:10px;font-size:.85rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--ln);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav a{text-align:center;color:var(--mu);text-decoration:none;font-size:.72rem;font-weight:700;padding:5px 0;border-radius:10px}nav a i{display:block;font-style:normal;font-size:1.2rem}nav a[aria-current]{color:var(--ac);background:var(--bg)}
+dialog{width:min(560px,100% - 16px);max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:14px;background:var(--card);color:var(--tx);overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#0008}html:has(dialog[open]){overflow:hidden}
+label{display:grid;gap:3px;margin-bottom:9px;font-size:.85rem;font-weight:700}input,select,textarea{width:100%;min-width:0}
 </style></head><body>
-<header><button id="mb" aria-label="Menu">☰</button><b>Faithful Hands · Admin</b><button id="th" aria-label="Change theme">🌓</button></header>
-<main id="m"></main><footer>Preview · records stay in this browser only</footer>
-<dialog id="d"></dialog>
+<header><b id="biz">Admin</b><button id="th" aria-label="Light or dark">🌓</button><a class="btn" href="./">Site</a></header>
+<main id="m"></main>
+<nav id="n"></nav><dialog id="d"></dialog>
 <script>
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DUR=['Weekly','Monthly','3 months','6 months'],PAY=['Cash','e-Transfer','Card','Other'];
 const S={
-children:['Children',['Name','Age:number','Parent','Phone:tel','Allergies / health','Status:Enrolled|Waiting|Left']],
-adults:['Adults & seniors',['Name','Age:number','Family contact','Phone:tel','Care needs','Status:Active|Waiting|Ended']],
-bookings:['Bookings',['Name','Phone:tel','Service:Child care|Adult & senior care','Date:date','Status:New|Confirmed|Done|Cancelled']],
-attendance:['Attendance',['Name','Date:date','Time in:time','Time out:time']],
-staff:['Staff',['Name','Role','Phone:tel','Pay per hour:number']],
-tasks:['Tasks',['Task','Due:date','Status:To do|Done']],
-invoices:['Invoices',['Client','Date:date','Amount:number','Status:Unpaid|Paid','Note']],
-expenses:['Expenses',['Item','Date:date','Amount:number','Category:Food|Supplies|Wages|Rent|Transport|Other']]};
-const G=[['People',['children','adults','staff']],['Daily work',['bookings','attendance','tasks']],['Finance',['invoices','expenses','finance']]];
+children:['Children',['Name','Age:number','Parent','Phone:tel','Email:email','Address','Emergency contact','Allergies / health:area','Status:Enrolled|Waiting|Left','Joined:date','Notes:area']],
+adults:['Adults & seniors',['Name','Age:number','Family contact','Phone:tel','Email:email','Address','Emergency contact','Care needs:area','Status:Active|Waiting|Ended','Joined:date','Notes:area']],
+plans:['Plans',['Name','Duration:'+DUR.join('|'),'Price:number','Care:Child care|Adult & senior care|Both','Status:Offered|Stopped','Includes:area']],
+subs:['Subscriptions',['Client:client','Plan:plan','Start:date','End:date?','Price:number?','Status:Active|Paused|Cancelled','Note']],
+invoices:['Payments',['Client:client','Date:date','Amount:number','Status:Unpaid|Paid','Method:'+PAY.join('|'),'Note']],
+expenses:['Expenses',['Item','Date:date','Amount:number','Category:Food|Supplies|Wages|Rent|Transport|Other','Note']],
+bookings:['Bookings',['Name','Phone:tel','Service:Child care|Adult & senior care','Date:date','Time:time','Status:New|Confirmed|Done|Cancelled','Note']],
+attendance:['Attendance',['Name:client','Date:date','Time in:time','Time out:time?','Note']],
+staff:['Staff',['Name','Role','Phone:tel','Email:email','Pay per hour:number','Status:Working|Left']],
+tasks:['Tasks',['Task','Due:date','Assigned to','Status:To do|Done']]};
 let db={},broken=false;try{db=JSON.parse(localStorage.getItem('care-admin')||'{}')}catch(e){broken=true}
-for(const k in S)db[k]=db[k]||[];
-const save=()=>{try{if(!broken)localStorage.setItem('care-admin',JSON.stringify(db));else throw 0}catch(e){alert('Could not save in this browser.')}};
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(n);
-const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const sum=a=>a.reduce((t,r)=>t+(+r.Amount||0),0);
-const paid=mo=>sum(db.invoices.filter(r=>r.Status==='Paid'&&(r.Date||'').startsWith(mo)));
-const spent=mo=>sum(db.expenses.filter(r=>(r.Date||'').startsWith(mo)));
-let q='';const home=()=>document.body.classList.toggle('home',!location.hash.slice(1));
-function show(){home();const k=location.hash.slice(1),mo=today().slice(0,7);
-if(k==='finance'){const ms=[...new Set([...db.invoices,...db.expenses].map(r=>(r.Date||'').slice(0,7)).filter(Boolean))].sort().reverse().slice(0,6);
-const max=Math.max(1,...ms.map(x=>Math.max(paid(x),spent(x))));
-m.innerHTML=`<h2>Finance</h2><div class="stats">${[['Received (all time)',sum(db.invoices.filter(r=>r.Status==='Paid'))],['Still unpaid',sum(db.invoices.filter(r=>r.Status!=='Paid'))],['Expenses (all time)',sum(db.expenses)],['Net this month',paid(mo)-spent(mo)]].map(([a,b])=>`<div class="item"><div><small>${a}</small><b>${money(b)}</b></div></div>`).join('')}</div>`+
-(ms.length?ms.map(x=>`<div class="item"><div><b>${x}</b>${[['In',paid(x)],['Out',spent(x)]].map(([a,v])=>`<div class="bar">${a}<i style="width:${v/max*60}%"></i>${money(v)}</div>`).join('')}</div></div>`).join(''):'<p>No money records yet.</p>');return}
-if(S[k]){const[t,f]=S[k];m.innerHTML=`<div class="row"><h2 style="flex:1">${t}</h2><button id="csv">Export CSV</button><button class="go" id="add">+ Add</button></div><input id="s" placeholder="Search" aria-label="Search" value="${esc(q)}"><div id="l" style="display:grid;gap:8px"></div>`;
-const list=()=>{const rows=db[k].map((r,i)=>[r,i]).filter(([r])=>Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase()));
-l.innerHTML=rows.map(([r,i])=>{const n=f.map(x=>x.split(':')[0]);return `<div class="item"><div><b>${esc(r[n[0]])}</b><small>${n.slice(1).filter(x=>r[x]).map(x=>esc(x)+': '+esc(r[x])).join(' · ')}</small></div><button data-e="${i}">Edit</button></div>`}).join('')||'<p>Nothing here yet.</p>'};
-list();s.oninput=()=>{q=s.value;list()};add.onclick=()=>edit(k);l.onclick=e=>{const i=e.target.dataset.e;if(i!==undefined)edit(k,+i)};
-csv.onclick=()=>{const n=f.map(x=>x.split(':')[0]),c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};get(k+'.csv',[n,...db[k].map(r=>n.map(x=>r[x]))].map(a=>a.map(c).join(',')).join('\n'))};return}
-m.innerHTML=`<div class="warn">Preview with no login. Please do not enter real people’s details yet.</div><div class="stats">${[
-['children','Children',db.children.filter(r=>r.Status==='Enrolled').length],['adults','Adults & seniors',db.adults.filter(r=>r.Status==='Active').length],
-['bookings','New bookings',db.bookings.filter(r=>r.Status==='New').length],['invoices','Unpaid',money(sum(db.invoices.filter(r=>r.Status!=='Paid')))],
-['finance','Received this month',money(paid(mo))],['finance','Net this month',money(paid(mo)-spent(mo))]].map(([h,a,b])=>`<button onclick="location.hash='${h}'">${a}<span>${b}</span></button>`).join('')}</div>
-<div class="row"><button class="go" data-a="bookings">+ Booking</button><button class="go" data-a="invoices">+ Invoice</button><button class="go" data-a="attendance">+ Attendance</button></div>
-<div class="row"><button id="bk">Backup</button><button id="rs">Restore</button><button id="demo">Sample data</button></div><input type="file" id="fi" accept=".json" hidden>`;
-m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>edit(b.dataset.a));
-bk.onclick=()=>get('care-backup.json',JSON.stringify(db));rs.onclick=()=>fi.click();
-fi.onchange=async()=>{try{const x=JSON.parse(await fi.files[0].text());if(!Object.keys(S).every(n=>Array.isArray(x[n])))throw 0;if(confirm('Replace all records with this backup?')){db=x;broken=false;save();show()}}catch(e){alert('That is not a valid backup file.')}};
-demo.onclick=()=>{if(Object.values(db).some(a=>a.length))return alert('Sample data can only be added when the panel is empty.');const t=today();
-db.children=[{Name:'Sample Child',Age:4,Parent:'Sample Parent',Status:'Enrolled'}];db.adults=[{Name:'Sample Senior',Age:78,Status:'Active'}];db.bookings=[{Name:'Sample Family',Service:'Child care',Date:t,Status:'New'}];
-db.invoices=[{Client:'Sample Parent',Date:t,Amount:400,Status:'Paid'},{Client:'Sample Family',Date:t,Amount:250,Status:'Unpaid'}];db.expenses=[{Item:'Sample groceries',Date:t,Amount:90,Category:'Food'}];save();show()}}
+let uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function fix(){for(const k in S){db[k]=db[k]||[];db[k].forEach(r=>{r.id=r.id||uid();if(k==="invoices"||k==="expenses")r.Date=r.Date||""})}
+ if(!db.set){db.set={Business:'Faithful Hands Care Services',Phone:'647-530-6003',Email:'',Address:'',Currency:'CAD','Remind days before':7};
+ if(!db.plans.length)db.plans=DUR.map(x=>({id:uid(),Name:x+' plan',Duration:x,Price:'',Care:'Both',Status:'Offered'}))}}
+fix();
+const save=()=>{try{if(broken)throw 0;localStorage.setItem('care-admin',JSON.stringify(db))}catch(e){alert('Could not save in this browser.')}};save();
+const iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date());
+const day=s=>new Date(s+'T12:00'),plus=(s,n)=>{const x=day(s);x.setDate(x.getDate()+n);return iso(x)};
+function endOf(start,dur){if(dur==='Weekly')return plus(start,6);const x=day(start),n=x.getDate(),m={Monthly:1,'3 months':3,'6 months':6}[dur]||1;x.setDate(1);x.setMonth(x.getMonth()+m);x.setDate(Math.min(n,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return plus(iso(x),-1)}
+const money=v=>new Intl.NumberFormat('en-CA',{style:'currency',currency:db.set.Currency||'CAD'}).format(+v||0),sum=a=>a.reduce((t,r)=>t+(+r.Amount||0),0);
+const clients=()=>[...db.children,...db.adults],find=n=>clients().find(c=>c.Name===n);
+const state=s=>s.Status!=='Active'?s.Status:s.End<today()?'Expired':s.Start>today()?'Upcoming':s.End<=plus(today(),+db.set['Remind days before']||7)?'Due soon':'Active';
+const tag=t=>`<span class="tag ${/Expired|Unpaid|Cancelled/.test(t)?'bad':/Due|Waiting|New|Paused/.test(t)?'warn':/Active|Paid|Enrolled|Done|Confirmed/.test(t)?'ok':''}">${esc(t)}</span>`;
+const wa=(p,text)=>{let n=String(p||'').replace(/\D/g,'');if(n.length===10)n='1'+n;return n?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(text||'')}">WhatsApp</a>`:''};
+const call=p=>p?`<a class="btn" href="tel:${esc(p)}">Call</a>`:'';
+const btn=(a,k,id,t,c='')=>`<button class="${c}" data-a="${a}" data-k="${k}" data-id="${id}">${t}</button>`;
+function card(k,r){const f=S[k][1].map(x=>x.split(':')[0]);let h='',b=btn('edit',k,r.id,'Edit');
+ if(k==='children'||k==='adults'){const s=db.subs.filter(s=>s.Client===r.Name).sort((a,b)=>b.End.localeCompare(a.End))[0];h=`<b>${esc(r.Name)}</b> ${tag(r.Status)}<small>${s?'Plan: '+esc(s.Plan)+' · '+state(s):'No subscription'}</small>`;b=btn('view',k,r.id,'Open','go')+b+call(r.Phone)+wa(r.Phone)}
+ else if(k==='subs'){const c=find(r.Client)||{};h=`<b>${esc(r.Client)}</b> ${tag(state(r))}<small>${esc(r.Plan)} · ${money(r.Price)}<br>${r.Start} to ${r.End}</small>`;b=btn('renew',k,r.id,'Renew','go')+b+wa(c.Phone,`Hello, your ${r.Plan} with ${db.set.Business} for ${r.Client} ends on ${r.End}. Would you like to renew?`)}
+ else if(k==='invoices'){const c=find(r.Client)||{};h=`<b>${esc(r.Client)}</b> ${tag(r.Status)}<small>${money(r.Amount)} · ${r.Date}${r.Note?' · '+esc(r.Note):''}</small>`;b=(r.Status==='Paid'?'':btn('paid',k,r.id,'Mark paid','go'))+b+wa(c.Phone,`${db.set.Business}\n${r.Status==='Paid'?'Receipt':'Invoice'} for ${r.Client}\nAmount: ${money(r.Amount)}\nDate: ${r.Date}\nStatus: ${r.Status}`)}
+ else if(k==='plans'){h=`<b>${esc(r.Name)}</b> ${tag(r.Status)}<small>${r.Duration} · ${r.Price===''?'Set a price':money(r.Price)} · ${esc(r.Care)}${r.Includes?'<br>'+esc(r.Includes):''}<br>${db.subs.filter(s=>s.Plan===r.Name&&/Active|Due/.test(state(s))).length} active subscriber(s)</small>`}
+ else{h=`<b>${esc(r[f[0]])}</b> ${r.Status?tag(r.Status):''}<small>${f.slice(1).filter(x=>r[x]&&x!=='Status').map(x=>x+': '+esc(r[x])).join('<br>')}</small>`;
+  if(k==='bookings')b=btn('client',k,r.id,'Add as client','go')+b+call(r.Phone)+wa(r.Phone);
+  if(k==='attendance'&&!r['Time out'])b=btn('out',k,r.id,'Check out now','go')+b;
+  if(k==='tasks'&&r.Status!=='Done')b=btn('done',k,r.id,'Done','go')+b;if(k==='staff')b+=call(r.Phone)+wa(r.Phone)}
+ return `<div class="card">${h}<div class="row">${b}</div></div>`}
+const tiles=l=>`<div class="grid">${l.map(([h,a,v])=>`<button onclick="location.hash='${h}'">${a}<span>${v??''}</span></button>`).join('')}</div>`;
+let q='',flt='All';
+function show(){const k=location.hash.slice(1),mo=today().slice(0,7),live=db.subs.filter(s=>/Active|Due/.test(state(s))),paid=sum(db.invoices.filter(r=>r.Status==='Paid'&&r.Date.startsWith(mo))),spent=sum(db.expenses.filter(r=>r.Date.startsWith(mo))),owed=sum(db.invoices.filter(r=>r.Status!=='Paid'));
+ $('#biz').textContent=db.set.Business;
+ const tab=!k?'':/children|adults|clients/.test(k)?'clients':k==='subs'?'subs':/invoices|expenses|money/.test(k)?'money':'more';
+ $('#n').innerHTML=[['','🏠','Home'],['clients','👥','Clients'],['subs','🔁','Plans due'],['money','💰','Money'],['more','☰','More']].map(([h,i,t])=>`<a href="#${h}"${h===tab?' aria-current="page"':''}><i>${i}</i>${h==='subs'?'Subscribers':t}</a>`).join('');
+ const m=$('#m');
+ if(!k){const due=db.subs.filter(s=>/Due|Expired/.test(state(s))&&!db.subs.some(o=>o.Client===s.Client&&o.End>s.End));
+  m.innerHTML=(db.set.pin?'':'<div class="note">No screen lock yet. Set a PIN under More → Settings.</div>')+tiles([['clients','Clients',clients().length],['subs','Active subscriptions',live.length],['money','Received this month',money(paid)],['invoices','Still owed',money(owed)],['bookings','New bookings',db.bookings.filter(r=>r.Status==='New').length],['attendance','Here now',db.attendance.filter(r=>r.Date===today()&&!r['Time out']).length]])+
+  `<div class="row">${btn('add','children','','+ Child','go')}${btn('add','adults','','+ Adult','go')}${btn('add','subs','','+ Subscription')}${btn('add','invoices','','+ Payment')}</div><h3>Renewals needed (${due.length})</h3>`+(due.map(r=>card('subs',r)).join('')||'<small>Nothing due.</small>');return}
+ if(k==='clients'){m.innerHTML='<h2>Clients</h2>'+tiles([['children','Children',db.children.length],['adults','Adults & seniors',db.adults.length]]);return}
+ if(k==='money'){const ms=[...new Set([...db.invoices,...db.expenses].map(r=>r.Date.slice(0,7)))].sort().reverse();
+  m.innerHTML='<h2>Money</h2>'+tiles([['invoices','Payments & invoices',money(paid)],['expenses','Expenses this month',money(spent)],['invoices','Still owed',money(owed)],['money','Net this month',money(paid-spent)]])+'<h3>By month</h3>'+(ms.map(x=>{const i=sum(db.invoices.filter(r=>r.Status==='Paid'&&r.Date.startsWith(x))),o=sum(db.expenses.filter(r=>r.Date.startsWith(x)));return `<div class="card"><b>${x}</b><small>In ${money(i)} · Out ${money(o)} · Net ${money(i-o)}</small></div>`}).join('')||'<small>No records yet.</small>');return}
+ if(k==='more'){m.innerHTML='<h2>More</h2>'+tiles([['plans','📋 Plans & prices'],['bookings','📅 Bookings'],['attendance','✅ Attendance'],['staff','🧑‍⚕️ Staff'],['tasks','📝 Tasks'],['settings','⚙️ Settings']]);return}
+ if(k==='settings'){const s=db.set;m.innerHTML=`<h2>Settings</h2><form class="card" id="sf">${['Business','Phone','Email','Address','Currency','Remind days before'].map(x=>`<label>${x}${x==='Currency'?`<select name="${x}">${['CAD','USD','GBP','KES','NGN'].map(c=>`<option ${c===s[x]?'selected':''}>${c}</option>`).join('')}</select>`:`<input name="${x}" value="${esc(s[x])}">`}</label>`).join('')}<button class="go">Save details</button><small>Used in this panel and its messages. It does not change the public website.</small></form>
+  <div class="card"><b>Screen lock</b><small>Keeps casual eyes out on this device. It is not secure protection.</small><div class="row"><button id="pin">${s.pin?'Change PIN':'Set PIN'}</button>${s.pin?'<button id="nopin">Remove PIN</button>':''}</div></div>
+  <div class="card"><b>Your records</b><small>Saved only on this device. Back up often.</small><div class="row"><button class="go" id="bk">Backup</button><button id="rs">Restore</button><button id="demo">Sample data</button></div><input type="file" id="fi" accept=".json" hidden></div>`;
+  $('#sf').onsubmit=e=>{e.preventDefault();Object.assign(s,Object.fromEntries(new FormData(e.target)));save();alert('Saved.');show()};
+  $('#pin').onclick=async()=>{const p=prompt('New PIN (4 to 8 digits)');if(p===null)return;if(!/^\d{4,8}$/.test(p))return alert('Use 4 to 8 digits.');s.pin=await hash(p);save();show()};
+  if(s.pin)$('#nopin').onclick=()=>{if(confirm('Remove the PIN?')){delete s.pin;save();show()}};
+  $('#bk').onclick=()=>get('care-backup.json',JSON.stringify(db));$('#rs').onclick=()=>$('#fi').click();
+  $('#fi').onchange=async()=>{try{const x=JSON.parse(await $('#fi').files[0].text());if(!Array.isArray(x.children))throw 0;if(confirm('Replace all records with this backup?')){db=x;broken=false;fix();save();show()}}catch(e){alert('That is not a valid backup file.')}};
+  $('#demo').onclick=()=>{if(clients().length)return alert('Only for an empty panel.');db.children.push({id:uid(),Name:'Sample Child',Parent:'Sample Parent',Status:'Enrolled'});db.subs.push({id:uid(),Client:'Sample Child',Plan:'Weekly plan',Start:today(),End:plus(today(),6),Price:'0',Status:'Active'});save();show()};return}
+ if(!S[k]){location.hash='';return}
+ const opts={subs:['All','Active','Due soon','Expired','Upcoming','Paused','Cancelled'],invoices:['All','Unpaid','Paid']}[k];
+ m.innerHTML=`<h2>${S[k][0]}</h2><div class="row">${btn('add',k,'','+ Add','go')}<button id="csv">Export</button></div><input id="s" placeholder="Search" aria-label="Search" value="${esc(q)}">${opts?`<select id="f" aria-label="Filter">${opts.map(o=>`<option ${o===flt?'selected':''}>${o}</option>`).join('')}</select>`:''}<div id="l" style="display:grid;gap:8px"></div>`;
+ const list=()=>$('#l').innerHTML=db[k].filter(r=>Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase())&&(!opts||flt==='All'||(k==='subs'?state(r):r.Status)===flt)).map(r=>card(k,r)).reverse().join('')||'<small>Nothing here yet.</small>';
+ list();$('#s').oninput=e=>{q=e.target.value;list()};if(opts)$('#f').onchange=e=>{flt=e.target.value;list()};
+ $('#csv').onclick=()=>{const n=S[k][1].map(x=>x.split(':')[0]),c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};get(k+'.csv',[n,...db[k].map(r=>n.map(x=>r[x]))].map(a=>a.map(c).join(',')).join('\n'))}}
 function get(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
-function edit(k,i){const[t,f]=S[k],r=db[k][i]||{};
-d.innerHTML=`<h3>${i===undefined?'Add to':'Edit'} ${t}</h3><form>${f.map((x,n)=>{const[a,y='text']=x.split(':'),v=r[a]??(y==='date'?today():'');return `<label>${a}${y.includes('|')?`<select name="${a}">${y.split('|').map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${a}" type="${y}" value="${esc(v)}" ${y==='number'?'min="0" step="0.01"':''} ${n?'':'required'}>`}</label>`}).join('')}<div class="row"><button class="go">Save</button><button type="button" id="x">Cancel</button>${i===undefined?'':'<button type="button" id="del">Delete</button>'}</div></form>`;
-d.showModal();x.onclick=()=>d.close();if(i!==undefined)del.onclick=()=>{if(confirm('Delete this record?')){db[k].splice(i,1);save();d.close();show()}};
-d.querySelector('form').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));i===undefined?db[k].push(o):db[k][i]=o;save();d.close();show()}}
-mb.onclick=()=>{d.innerHTML=`<button class="go" style="width:100%" data-h="">Dashboard</button>`+G.map(([n,l])=>`<h3>${n}</h3><div class="tiles">${l.map(k=>`<button data-h="${k}">${S[k]?S[k][0]:'Reports'}</button>`).join('')}</div>`).join('');d.showModal()};
-d.addEventListener('click',e=>{const h=e.target.dataset.h;if(h!==undefined){d.close();location.hash=h}else if(e.target===d)d.close()});
-const set=t=>document.documentElement.dataset.theme=t;try{set(localStorage.getItem('theme')||'light')}catch(e){set('light')}
-th.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('theme',t)}catch(e){}};
-addEventListener('hashchange',()=>{q='';show()});show();
+const d=$('#d');
+function edit(k,id,pre={}){const old=db[k].find(r=>r.id===id),r=old||pre,[t,f]=S[k];
+ if((k==='subs'||k==='invoices'||k==='attendance')&&!clients().length)return alert('Add a client first.');
+ const field=(x,i)=>{const[a,y='text']=x.split(':'),ty=y.replace('?',''),opt=y.endsWith('?')||!!i&&!['client','plan'].includes(ty)&&ty!=='date';let v=r[a]??(ty==='date'&&!y.endsWith('?')?today():a==='Time in'?new Date().toTimeString().slice(0,5):'');
+  const list=ty==='client'?clients().map(c=>c.Name):ty==='plan'?db.plans.filter(p=>p.Status==='Offered'||p.Name===v).map(p=>p.Name):y.includes('|')?y.split('|'):null;
+  if(list&&v&&!list.includes(v))list.push(v);
+  return `<label>${a}${list?`<select name="${a}">${list.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:ty==='area'?`<textarea name="${a}" rows="2">${esc(v)}</textarea>`:`<input name="${a}" type="${ty}" value="${esc(v)}" ${ty==='number'?'min="0" step="0.01"':''} ${opt?'':'required'}>`}</label>`};
+ d.innerHTML=`<h3>${old?'Edit':'Add'} · ${t}</h3><form>${f.map(field).join('')}${k==='subs'&&!old?'<small>Leave End and Price empty to fill them from the plan. An unpaid invoice is created.</small>':''}<div class="row"><button class="go">Save</button><button type="button" data-x>Cancel</button>${old?'<button type="button" class="del" data-del>Delete</button>':''}</div></form>`;d.showModal();
+ d.querySelector('[data-x]').onclick=()=>d.close();
+ if(old)d.querySelector('[data-del]').onclick=()=>{if(confirm('Delete this record?')){db[k]=db[k].filter(x=>x!==old);save();d.close();show()}};
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));o.id=old?.id||uid();if(o.Name)o.Name=o.Name.trim();
+  const group=k==='children'||k==='adults';
+  if(group&&clients().some(c=>c.id!==o.id&&c.Name.toLowerCase()===o.Name.toLowerCase()))return alert('A client with this name already exists. Add a surname or initial.');
+  if(k==='plans'&&db.plans.some(p=>p.id!==o.id&&p.Name===o.Name))return alert('A plan with this name already exists.');
+  if(old&&group&&old.Name!==o.Name)[['subs','Client'],['invoices','Client'],['attendance','Name']].forEach(([t,x])=>db[t].forEach(y=>{if(y[x]===old.Name)y[x]=o.Name}));
+  if(old&&k==='plans'&&old.Name!==o.Name)db.subs.forEach(s=>{if(s.Plan===old.Name)s.Plan=o.Name});
+  if(k==='subs'){const p=db.plans.find(p=>p.Name===o.Plan)||{};if(!o.End||old&&(old.Start!==o.Start||old.Plan!==o.Plan)&&old.End===o.End)o.End=endOf(o.Start,p.Duration);if(o.Price==='')o.Price=p.Price||0;
+   if(!old&&+o.Price)db.invoices.push({id:uid(),Client:o.Client,Date:today(),Amount:o.Price,Status:'Unpaid',Method:'Cash',Note:o.Plan+' '+o.Start})}
+  if(old)Object.assign(old,o);else db[k].push(o);save();d.close();show()}}
+function view(k,id){const c=db[k].find(r=>r.id===id);const sec=(t,key,x)=>`<h3>${t}</h3>`+(db[key].filter(r=>r[x]===c.Name).slice(-10).reverse().map(r=>card(key,r)).join('')||'<small>None yet.</small>');
+ d.innerHTML=`<h2>${esc(c.Name)}</h2><small>${S[k][1].map(x=>x.split(':')[0]).slice(1).filter(x=>c[x]).map(x=>x+': '+esc(c[x])).join('<br>')}</small><div class="row">${call(c.Phone)}${wa(c.Phone)}${btn('sub',k,id,'+ Subscription','go')}${btn('pay',k,id,'+ Payment')}${btn('in',k,id,'Check in')}</div>${sec('Subscriptions','subs','Client')}${sec('Payments','invoices','Client')}${sec('Attendance','attendance','Name')}<div class="row"><button data-x>Close</button></div>`;
+ if(!d.open)d.showModal();d.querySelector('[data-x]').onclick=()=>d.close()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k,id}=b.dataset,r=db[k].find(x=>x.id===id),was=d.open;
+ if(a==='view')return view(k,id);if(was)d.close();
+ if(a==='add')return edit(k);if(a==='edit')return edit(k,id);
+ if(a==='sub')return edit('subs',null,{Client:r.Name});if(a==='pay')return edit('invoices',null,{Client:r.Name,Status:'Paid'});if(a==='in')return edit('attendance',null,{Name:r.Name});
+ if(a==='renew'){const start=r.End<today()?today():plus(r.End,1),p=db.plans.find(p=>p.Name===r.Plan)||{};return edit('subs',null,{Client:r.Client,Plan:r.Plan,Start:start,Price:p.Price||r.Price})}
+ if(a==='client'){const t=r.Service==='Child care'?'children':'adults';return edit(t,null,{Name:r.Name,Phone:r.Phone})}
+ if(a==='paid')r.Status='Paid';if(a==='done')r.Status='Done';if(a==='out')r['Time out']=new Date().toTimeString().slice(0,5);save();show()});
+const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fh'+p)))].join('.');
+const theme=t=>document.documentElement.dataset.theme=t;try{theme(localStorage.getItem('theme')||'light')}catch(e){}
+$('#th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+addEventListener('hashchange',()=>{q='';flt='All';d.close();show();scrollTo(0,0)});
+(async()=>{while(db.set.pin){const p=prompt('Enter your PIN');if(p===null){location.href='./';return}if(await hash(p)===db.set.pin)break}show()})();
 </script></body></html>
