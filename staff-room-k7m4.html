@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Faithful Hands Admin</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Faithful Hands Admin</title>
 <style>
 :root{--bg:#eaf7ff;--card:#fff;--tx:#0b2d63;--mu:#5a7795;--ln:#d6ebf8;--ac:#1e88e5}
 :root[data-theme=dark]{--bg:#0b1b30;--card:#15294a;--tx:#eaf6ff;--mu:#a9c3dd;--ln:#27436b;--ac:#6fc3ee}
@@ -22,6 +24,7 @@ label{display:grid;gap:3px;margin-bottom:9px;font-size:.85rem;font-weight:700}in
 <header><b id="biz">Admin</b><button id="th" aria-label="Light or dark">🌓</button><a class="btn" href="./">Site</a></header>
 <main id="m"></main>
 <nav id="n"></nav><dialog id="d"></dialog>
+<script>if(top!==self)top.location=self.location;</script>
 <script>
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DUR=['Weekly','Monthly','3 months','6 months'],PAY=['Cash','e-Transfer','Card','Other'];
@@ -38,7 +41,9 @@ staff:['Staff',['Name','Role','Phone:tel','Email:email','Pay per hour:number','S
 tasks:['Tasks',['Task','Due:date','Assigned to','Status:To do|Done']]};
 let db={},broken=false;try{db=JSON.parse(localStorage.getItem('care-admin')||'{}')}catch(e){broken=true}
 let uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function fix(){for(const k in S){db[k]=db[k]||[];db[k].forEach(r=>{r.id=r.id||uid();if(k==="invoices"||k==="expenses")r.Date=r.Date||""})}
+/* stored or restored text can never become markup */
+function clean(){for(const o of [...Object.keys(S).flatMap(k=>Array.isArray(db[k])?db[k]:[]),db.set||{}])for(const x in o)if(typeof o[x]==='string'&&x!=='pass'){o[x]=o[x].replace(/[<>]/g,'');if(/^(id|Date|Start|End|Due|Duration|Price|Amount)$|^Time/.test(x))o[x]=o[x].replace(/["'&]/g,'')}}
+function fix(){clean();for(const k in S){db[k]=db[k]||[];db[k].forEach(r=>{r.id=r.id||uid();if(k==="invoices"||k==="expenses")r.Date=r.Date||""})}
  if(!db.set){db.set={Business:'Faithful Hands Care Services',Phone:'647-530-6003',Email:'',Address:'',Currency:'CAD','Remind days before':7};
  if(!db.plans.length)db.plans=DUR.map(x=>({id:uid(),Name:x+' plan',Duration:x,Price:'',Care:'Both',Status:'Offered'}))}}
 fix();
