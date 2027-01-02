@@ -64,25 +64,25 @@ function card(k,r){const f=S[k][1].map(x=>x.split(':')[0]);let h='',b=btn('edit'
   if(k==='tasks'&&r.Status!=='Done')b=btn('done',k,r.id,'Done','go')+b;if(k==='staff')b+=call(r.Phone)+wa(r.Phone)}
  return `<div class="card">${h}<div class="row">${b}</div></div>`}
 const tiles=l=>`<div class="grid">${l.map(([h,a,v])=>`<button onclick="location.hash='${h}'">${a}<span>${v??''}</span></button>`).join('')}</div>`;
-let q='',flt='All';
-function show(){const k=location.hash.slice(1),mo=today().slice(0,7),live=db.subs.filter(s=>/Active|Due/.test(state(s))),paid=sum(db.invoices.filter(r=>r.Status==='Paid'&&r.Date.startsWith(mo))),spent=sum(db.expenses.filter(r=>r.Date.startsWith(mo))),owed=sum(db.invoices.filter(r=>r.Status!=='Paid'));
+let q='',flt='All',signed=false;
+function show(){if(!signed){try{if(sessionStorage.getItem('fh-in')!=='1')return}catch(e){return}}const k=location.hash.slice(1),mo=today().slice(0,7),live=db.subs.filter(s=>/Active|Due/.test(state(s))),paid=sum(db.invoices.filter(r=>r.Status==='Paid'&&r.Date.startsWith(mo))),spent=sum(db.expenses.filter(r=>r.Date.startsWith(mo))),owed=sum(db.invoices.filter(r=>r.Status!=='Paid'));
  $('#biz').textContent=db.set.Business;
  const tab=!k?'':/children|adults|clients/.test(k)?'clients':k==='subs'?'subs':/invoices|expenses|money/.test(k)?'money':'more';
  $('#n').innerHTML=[['','🏠','Home'],['clients','👥','Clients'],['subs','🔁','Plans due'],['money','💰','Money'],['more','☰','More']].map(([h,i,t])=>`<a href="#${h}"${h===tab?' aria-current="page"':''}><i>${i}</i>${h==='subs'?'Subscribers':t}</a>`).join('');
  const m=$('#m');
  if(!k){const due=db.subs.filter(s=>/Due|Expired/.test(state(s))&&!db.subs.some(o=>o.Client===s.Client&&o.End>s.End));
-  m.innerHTML=(db.set.pin?'':'<div class="note">No screen lock yet. Set a PIN under More → Settings.</div>')+tiles([['clients','Clients',clients().length],['subs','Active subscriptions',live.length],['money','Received this month',money(paid)],['invoices','Still owed',money(owed)],['bookings','New bookings',db.bookings.filter(r=>r.Status==='New').length],['attendance','Here now',db.attendance.filter(r=>r.Date===today()&&!r['Time out']).length]])+
+  m.innerHTML=(db.set.login?'':'<div class="note">You are using the starting password. Change it under More → Settings.</div>')+tiles([['clients','Clients',clients().length],['subs','Active subscriptions',live.length],['money','Received this month',money(paid)],['invoices','Still owed',money(owed)],['bookings','New bookings',db.bookings.filter(r=>r.Status==='New').length],['attendance','Here now',db.attendance.filter(r=>r.Date===today()&&!r['Time out']).length]])+
   `<div class="row">${btn('add','children','','+ Child','go')}${btn('add','adults','','+ Adult','go')}${btn('add','subs','','+ Subscription')}${btn('add','invoices','','+ Payment')}</div><h3>Renewals needed (${due.length})</h3>`+(due.map(r=>card('subs',r)).join('')||'<small>Nothing due.</small>');return}
  if(k==='clients'){m.innerHTML='<h2>Clients</h2>'+tiles([['children','Children',db.children.length],['adults','Adults & seniors',db.adults.length]]);return}
  if(k==='money'){const ms=[...new Set([...db.invoices,...db.expenses].map(r=>r.Date.slice(0,7)))].sort().reverse();
   m.innerHTML='<h2>Money</h2>'+tiles([['invoices','Payments & invoices',money(paid)],['expenses','Expenses this month',money(spent)],['invoices','Still owed',money(owed)],['money','Net this month',money(paid-spent)]])+'<h3>By month</h3>'+(ms.map(x=>{const i=sum(db.invoices.filter(r=>r.Status==='Paid'&&r.Date.startsWith(x))),o=sum(db.expenses.filter(r=>r.Date.startsWith(x)));return `<div class="card"><b>${x}</b><small>In ${money(i)} · Out ${money(o)} · Net ${money(i-o)}</small></div>`}).join('')||'<small>No records yet.</small>');return}
  if(k==='more'){m.innerHTML='<h2>More</h2>'+tiles([['plans','📋 Plans & prices'],['bookings','📅 Bookings'],['attendance','✅ Attendance'],['staff','🧑‍⚕️ Staff'],['tasks','📝 Tasks'],['settings','⚙️ Settings']]);return}
  if(k==='settings'){const s=db.set;m.innerHTML=`<h2>Settings</h2><form class="card" id="sf">${['Business','Phone','Email','Address','Currency','Remind days before'].map(x=>`<label>${x}${x==='Currency'?`<select name="${x}">${['CAD','USD','GBP','KES','NGN'].map(c=>`<option ${c===s[x]?'selected':''}>${c}</option>`).join('')}</select>`:`<input name="${x}" value="${esc(s[x])}">`}</label>`).join('')}<button class="go">Save details</button><small>Used in this panel and its messages. It does not change the public website.</small></form>
-  <div class="card"><b>Screen lock</b><small>Keeps casual eyes out on this device. It is not secure protection.</small><div class="row"><button id="pin">${s.pin?'Change PIN':'Set PIN'}</button>${s.pin?'<button id="nopin">Remove PIN</button>':''}</div></div>
+  <form class="card" id="cf"><b>Login</b><label>Username<input name="u" autocapitalize="none" required value="${esc(s.login?.user||'admin')}"></label><label>New password (6 or more)<input name="p" type="password" autocomplete="new-password" minlength="6" required></label><button class="go">Change login</button><button type="button" id="out">Sign out</button></form>
   <div class="card"><b>Your records</b><small>Saved only on this device. Back up often.</small><div class="row"><button class="go" id="bk">Backup</button><button id="rs">Restore</button><button id="demo">Sample data</button></div><input type="file" id="fi" accept=".json" hidden></div>`;
   $('#sf').onsubmit=e=>{e.preventDefault();Object.assign(s,Object.fromEntries(new FormData(e.target)));save();alert('Saved.');show()};
-  $('#pin').onclick=async()=>{const p=prompt('New PIN (4 to 8 digits)');if(p===null)return;if(!/^\d{4,8}$/.test(p))return alert('Use 4 to 8 digits.');s.pin=await hash(p);save();show()};
-  if(s.pin)$('#nopin').onclick=()=>{if(confirm('Remove the PIN?')){delete s.pin;save();show()}};
+  $('#cf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);s.login={user:f.get('u').trim(),pass:await hash(f.get('p'))};save();alert('Login changed.');show()};
+  $('#out').onclick=()=>{try{sessionStorage.removeItem('fh-in')}catch(e){}signed=false;location.hash='';gate()};
   $('#bk').onclick=()=>get('care-backup.json',JSON.stringify(db));$('#rs').onclick=()=>$('#fi').click();
   $('#fi').onchange=async()=>{try{const x=JSON.parse(await $('#fi').files[0].text());if(!Array.isArray(x.children))throw 0;if(confirm('Replace all records with this backup?')){db=x;broken=false;fix();save();show()}}catch(e){alert('That is not a valid backup file.')}};
   $('#demo').onclick=()=>{if(clients().length)return alert('Only for an empty panel.');db.children.push({id:uid(),Name:'Sample Child',Parent:'Sample Parent',Status:'Enrolled'});db.subs.push({id:uid(),Client:'Sample Child',Plan:'Weekly plan',Start:today(),End:plus(today(),6),Price:'0',Status:'Active'});save();show()};return}
@@ -92,7 +92,9 @@ function show(){const k=location.hash.slice(1),mo=today().slice(0,7),live=db.sub
  const list=()=>$('#l').innerHTML=db[k].filter(r=>Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase())&&(!opts||flt==='All'||(k==='subs'?state(r):r.Status)===flt)).map(r=>card(k,r)).reverse().join('')||'<small>Nothing here yet.</small>';
  list();$('#s').oninput=e=>{q=e.target.value;list()};if(opts)$('#f').onchange=e=>{flt=e.target.value;list()};
  $('#csv').onclick=()=>{const n=S[k][1].map(x=>x.split(':')[0]),c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};get(k+'.csv',[n,...db[k].map(r=>n.map(x=>r[x]))].map(a=>a.map(c).join(',')).join('\n'))}}
-function get(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
+async function get(name,text){const C=window.Capacitor;
+ if(C?.isNativePlatform?.()){try{const{Filesystem,Share}=C.Plugins,f=await Filesystem.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'});await Share.share({title:name,url:f.uri})}catch(e){alert('The file was not shared.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
 const d=$('#d');
 function edit(k,id,pre={}){const old=db[k].find(r=>r.id===id),r=old||pre,[t,f]=S[k];
  if((k==='subs'||k==='invoices'||k==='attendance')&&!clients().length)return alert('Add a client first.');
@@ -126,5 +128,11 @@ const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new 
 const theme=t=>document.documentElement.dataset.theme=t;try{theme(localStorage.getItem('theme')||'light')}catch(e){}
 $('#th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(e){}};
 addEventListener('hashchange',()=>{q='';flt='All';d.close();show();scrollTo(0,0)});
-(async()=>{while(db.set.pin){const p=prompt('Enter your PIN');if(p===null){location.href='./';return}if(await hash(p)===db.set.pin)break}show()})();
+const cred=async()=>db.set.login||{user:'admin',pass:await hash('admin')};
+async function gate(){let ok=false;try{ok=sessionStorage.getItem('fh-in')==='1'}catch(e){}
+ if(ok)return show();
+ $('#n').style.display='none';$('#m').innerHTML=`<form class="card" id="lf"><h2>Admin sign in</h2><label>Username<input name="u" autocapitalize="none" autocomplete="username" required></label><label>Password<input name="p" type="password" autocomplete="current-password" required></label><button class="go" style="width:100%">Sign in</button><small id="er" role="alert"></small></form>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),c=await cred();
+  if(f.get('u').trim().toLowerCase()===c.user.toLowerCase()&&await hash(f.get('p'))===c.pass){try{sessionStorage.setItem('fh-in','1')}catch(x){}signed=true;$('#n').style.display='';show()}else $('#er').textContent='Wrong username or password.'}}
+gate();
 </script></body></html>

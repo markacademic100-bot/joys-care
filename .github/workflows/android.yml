@@ -1,0 +1,40 @@
+name: Build Android app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - name: Pack the site into the app
+        run: |
+          rm -rf mobile/www && mkdir mobile/www
+          cp *.html *.js *.webmanifest *.png *.jpg *.svg mobile/www/
+          cp -r assets fonts icons pics pop mobile/www/
+      - run: npm ci && npx cap sync android
+        working-directory: mobile
+      - run: |
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          sed -i "s/versionCode 1\b/versionCode ${{ github.run_number }}/" app/build.gradle
+          chmod +x gradlew && ./gradlew bundleRelease assembleRelease
+          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/faithful-hands.apk"
+          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/faithful-hands.aab"
+        working-directory: mobile/android
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_FILE: ${{ runner.temp }}/upload.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - name: Publish the download
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release view app >/dev/null 2>&1 || gh release create app --title "Faithful Hands app" --notes "Latest Android build"
+          gh release upload app "$RUNNER_TEMP/faithful-hands.apk" "$RUNNER_TEMP/faithful-hands.aab" --clobber

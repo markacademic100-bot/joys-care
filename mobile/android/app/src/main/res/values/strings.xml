@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Faithful Hands</string>
+    <string name="title_activity_main">Faithful Hands</string>
+    <string name="package_name">ca.faithfulhands.app</string>
+    <string name="custom_url_scheme">ca.faithfulhands.app</string>
+</resources>
