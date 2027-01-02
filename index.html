@@ -390,6 +390,9 @@ html body #pop{padding:0 20px 20px}
 #pop .ph::after{content:"";position:absolute;inset:35% 0 0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
 #pop h2{position:relative;z-index:1;margin-top:-40px;font-size:1.35rem}
 @media(prefers-reduced-motion:no-preference){#home>*,.page>*,.page .f{animation-duration:.18s!important;animation-delay:0s!important}}
+/* Menu floats clear of the screen's bottom edge */
+@media(max-width:759px){#menu.fm{margin:auto auto calc(28px + env(safe-area-inset-bottom));max-height:calc(100dvh - 56px - env(safe-area-inset-bottom));border-radius:22px;box-shadow:0 12px 40px #0006}
+.fm .dock{padding-bottom:10px}}
 </style></head><body>
 <header><button class="icon" aria-label="Open menu" onclick="menu.showModal()">☰</button>
 <a class="brand" href="#"><em>FH</em><span>Faithful Hands Care Services</span></a><button class="icon" id="th" type="button"></button><button class="icon bell" aria-label="Notifications" onclick="note.hidden=!note.hidden">🔔<em></em></button><div id="note" hidden><button id="nt" type="button" hidden>🔔 <b>Turn on app notifications</b></button><a href="#book">📅 <b>Visits:</b> ask for a time to meet us</a><a href="#fees">💬 <b>Fees:</b> ask about your days and hours</a></div></header>
